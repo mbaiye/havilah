@@ -1,52 +1,44 @@
 {
   "roi_percent": 18,
   "window_months": 3,
-  "total_return": "Over 200%",
+  "total_return": "Over 100% at 16 years; over 150% at 20 years",
   "tiers": [
-    { "label": "Starter", "amount": "₦15,000,000", "slots": 15, "roi": 18, "featured": false },
-    { "label": "Growth", "amount": "₦20,000,000", "slots": 6, "roi": 18, "featured": true },
-    { "label": "Premium", "amount": "₦25,000,000", "slots": 3, "roi": 18, "featured": false }
+    { "label": "16-Year Lease", "amount": "Varies by space", "slots": 16, "roi": 100, "featured": false },
+    { "label": "18-Year Lease", "amount": "Varies by space", "slots": 16, "roi": 120, "featured": true },
+    { "label": "20-Year Lease", "amount": "Varies by space", "slots": 16, "roi": 150, "featured": false }
   ],
   "spaces": [
     {
+      "name": "Mini Flat (1 Bedroom)",
+      "image": "assets/images/miniflat.jpeg",
+      "units": 12,
+      "rent": "₦2.4m – ₦2.8m",
+      "prices": ["₦28m / ₦31m / ₦34m", "₦35m / ₦38m / ₦40m", "₦42m / ₦45m / ₦48m"],
+      "years": "16 – 20 Years"
+    },
+    {
+      "name": "Studio Flat",
+      "image": "assets/images/studio.jpeg",
+      "units": 1,
+      "rent": "₦1.7m – ₦2.1m",
+      "prices": ["₦16m / ₦19m / ₦22m", "₦22m / ₦25m / ₦27m", "₦28m / ₦31m / ₦34m"],
+      "years": "16 – 20 Years"
+    },
+    {
       "name": "Shop / Store",
-      "dimensions": "3.9m × 5.89m",
-      "area": "32.58",
-      "units": 2,
-      "outright": "₦60m – ₦78m",
-      "monthly_plan": "₦67.5m",
-      "rent": "₦2.5m – ₦3.6m",
-      "years": "15 – 18 Years"
+      "image": "assets/images/shop-store.jpeg",
+      "units": 1,
+      "rent": "₦1.8m – ₦2.4m",
+      "prices": ["₦18m / ₦21m / ₦24m", "₦25m / ₦27.5m / ₦30m", "₦30.5m / ₦33m / ₦35.5m"],
+      "years": "16 – 20 Years"
     },
     {
       "name": "Warehouse",
-      "dimensions": "3.9m × 6.6m",
-      "area": "32.58",
+      "image": "assets/images/warehouse.jpeg",
       "units": 2,
-      "outright": "₦60m – ₦78m",
-      "monthly_plan": "₦67.5m",
-      "rent": "₦2.5m – ₦3.6m",
-      "years": "15 – 18 Years"
-    },
-    {
-      "name": "Office Space (1-Bedroom Flat)",
-      "dimensions": "4.8m × 5.7m",
-      "area": "40.5",
-      "units": 4,
-      "outright": "₦36m – ₦45m",
-      "monthly_plan": "₦42m",
-      "rent": "₦2.1m – ₦3m",
-      "years": "15 – 18 Years"
-    },
-    {
-      "name": "Mini Flat (1 Bedroom)",
-      "dimensions": "3.9m × 8.025m",
-      "area": "40.5",
-      "units": 6,
-      "outright": "₦27m – ₦33m",
-      "monthly_plan": "₦30m",
-      "rent": "₦1.5m – ₦2.1m",
-      "years": "15 – 18 Years"
+      "rent": "₦3.5m – ₦4m",
+      "prices": ["₦49m / ₦52m / ₦55m", "₦56m / ₦59m / ₦62m", "₦63m / ₦65m / ₦68m"],
+      "years": "16 – 20 Years"
     }
   ]
 }
