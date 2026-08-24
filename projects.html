@@ -39,24 +39,25 @@
 
     .project-gallery {
       display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.35rem;
-      height: 200px;
+      padding: 0.35rem;
       background: var(--green-pale);
     }
 
     .project-gallery img {
       width: 100%;
-      height: 100%;
-      min-height: 0;
-      object-fit: cover;
+      height: 180px;
+      object-fit: contain;
       display: block;
+      background: white;
     }
 
-    .gallery-2 { grid-template-columns: 2fr 1fr; }
-    .gallery-3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
-    .gallery-3 img:first-child { grid-row: span 2; }
-    .gallery-5 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
-    .gallery-5 img:first-child { grid-column: span 2; }
+    .project-gallery.single { grid-template-columns: 1fr; }
+    .project-gallery.single img { height: auto; max-height: 300px; }
+    .project-gallery img:first-child { grid-column: span 2; }
+    .project-gallery.single img:first-child { grid-column: auto; }
+    .project-card.span-2 { grid-column: span 2; }
 
     .project-img-placeholder {
       width: 100%;
@@ -118,7 +119,8 @@
 
     @media (max-width: 480px) {
       .project-img-placeholder { height: 160px; }
-      .project-gallery { height: 180px; }
+      .project-card.span-2 { grid-column: auto; }
+      .project-gallery img { height: 140px; }
     }
   </style>
 </head>
@@ -163,91 +165,10 @@
       <button class="filter-btn" data-filter="commercial">Commercial</button>
     </div>
 
-    <!-- ONGOING -->
-    <h3 style="font-size:1.1rem;font-weight:700;color:var(--green-dark);margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:2px solid var(--green-pale);" data-reveal>Ongoing Projects</h3>
-    <div class="grid-3" style="margin-bottom:3rem;" data-reveal>
-      <div class="project-card" data-category="ongoing residential">
-        <div class="project-gallery gallery-2">
-          <img src="/assets/images/projects/croydon-gate-entrance.png" alt="Croydon Gardens Estate entrance" />
-          <img src="/assets/images/croydon-gate.jpeg" alt="Croydon Gardens Estate" />
-        </div>
-        <div class="project-body">
-          <span class="status status-ongoing">Ongoing</span>
-          <h3>Croydon Gardens Estate — Block A & B</h3>
-          <div class="meta">Ikorodu, Lagos · Design + Build</div>
-          <p>2 Blocks of 4 units of 3-Bedroom Apartments. Full design and build management from concept through construction.</p>
-        </div>
-      </div>
-      <div class="project-card" data-category="ongoing residential">
-<img src="/assets/images/project-hero.jpeg" alt="Semi-Detached Duplex Ikorodu" class="project-img" />
-        <div class="project-body">
-          <span class="status status-ongoing">Ongoing</span>
-          <h3>Semi-Detached Duplex — Ikorodu</h3>
-          <div class="meta">Ikorodu, Lagos · Design + Build</div>
-          <p>3-Bedroom Semi-Detached Duplex and 2 units of 2-Bedroom apartments. Full design and build execution.</p>
-        </div>
-      </div>
-      <div class="project-card" data-category="ongoing residential">
-        <img src="/assets/images/project-construction-2.jpeg" alt="Semi-Detached Duplex Surulere" class="project-img" />
-        <div class="project-body">
-          <span class="status status-ongoing">Ongoing</span>
-          <h3>Semi-Detached Duplex — Surulere</h3>
-          <div class="meta">Surulere, Lagos · Design + Build</div>
-          <p>3-Bedroom Semi-Detached Duplex and 2 units of 1-Bedroom Apartments in a prime Surulere location.</p>
-        </div>
-      </div>
-      <div class="project-card" data-category="ongoing commercial residential">
-        <img src="/assets/images/projects/proposed-building-designs.png" alt="Proposed building design works" class="project-img" />
-        <div class="project-body">
-          <span class="status status-ongoing">Proposed</span>
-          <h3>Proposed Building Design Works</h3>
-          <div class="meta">Croydon Gardens · Ivory Fort Estate · Pearls Villa · Ikorodu City Mall</div>
-          <p>Selected residential and commercial concepts, including 4-bedroom terrace apartments and the proposed Ikorodu City Mall.</p>
-        </div>
-      </div>
-      <div class="project-card" data-category="ongoing commercial residential">
-        <img src="/assets/images/projects/interior-design-works.png" alt="Interior design works" class="project-img" />
-        <div class="project-body">
-          <span class="status status-ongoing">Design Works</span>
-          <h3>Interior Design Works</h3>
-          <div class="meta">Selected projects · Interior Architecture</div>
-          <p>Selected interior design and space-planning works from the company profile.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- COMPLETED -->
-    <h3 style="font-size:1.1rem;font-weight:700;color:var(--green-dark);margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:2px solid var(--green-pale);" data-reveal>Completed Projects</h3>
+    <h3 style="font-size:1.1rem;font-weight:700;color:var(--green-dark);margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:2px solid var(--green-pale);" data-reveal>Featured Projects</h3>
     <div class="grid-3" data-reveal>
-      <div class="project-card" data-category="completed residential">
-<img src="/assets/images/project-evermore.jpeg" alt="Evermore Estate Triplex Terrace" class="project-img" />
-        <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>Evermore Estate — Triplex Terrace</h3>
-          <div class="meta">Mowe, Ogun State · 2021–2024</div>
-          <p>4-Bedroom Triplex Terrace Apartments — design, supervision and full execution delivered on budget.</p>
-        </div>
-      </div>
-      <div class="project-card" data-category="completed residential">
-        <img src="/assets/images/project-construction-1.jpeg" alt="Evermore Estate Triplet Duplexes" class="project-img" />
-        <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>Evermore Estate — Triplet Duplexes</h3>
-          <div class="meta">Mowe, Ogun State · 2020–2024</div>
-          <p>Three 4-bedroom triplet duplexes — delivered under budget with 100% client satisfaction. Full lifecycle management.</p>
-        </div>
-      </div>
       <div class="project-card" data-category="completed institutional">
-<img src="/assets/images/project-construction-3.jpeg" alt="RCCG Glory Centre Parish" class="project-img" />
-        <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>RCCG Glory Centre Parish</h3>
-          <div class="meta">Edo State · 2012–2018</div>
-          <p>Full lifecycle delivery — design, supervision and execution of a large institutional church complex over six years.</p>
-        </div>
-      </div>
-      <div class="project-card" data-category="completed institutional">
-        <div class="project-gallery gallery-5">
+        <div class="project-gallery">
           <img src="/assets/images/projects/caregiver-1.png" alt="Caregiver Home for Children with Cancer" />
           <img src="/assets/images/projects/caregiver-2.png" alt="Caregiver Home project view" />
           <img src="/assets/images/projects/caregiver-3.png" alt="Caregiver Home project view" />
@@ -262,7 +183,7 @@
         </div>
       </div>
       <div class="project-card" data-category="completed residential">
-        <div class="project-gallery gallery-3">
+        <div class="project-gallery">
           <img src="/assets/images/projects/port-harcourt-1.png" alt="Port Harcourt duplex remodeling" />
           <img src="/assets/images/projects/port-harcourt-2.png" alt="Port Harcourt duplex remodeling" />
           <img src="/assets/images/projects/port-harcourt-3.png" alt="Port Harcourt duplex remodeling" />
@@ -275,7 +196,7 @@
         </div>
       </div>
       <div class="project-card" data-category="completed residential">
-        <div class="project-gallery gallery-3">
+        <div class="project-gallery">
           <img src="/assets/images/projects/isheri-north-1.png" alt="Isheri North Estate" />
           <img src="/assets/images/projects/isheri-north-2.png" alt="Isheri North Estate" />
           <img src="/assets/images/projects/isheri-north-3.png" alt="Isheri North Estate" />
@@ -287,40 +208,36 @@
           <p>4-Bedroom with 2 units of 3-Bedroom residential development — design, supervision and execution.</p>
         </div>
       </div>
-      <div class="project-card" data-category="completed commercial residential">
-<img src="/assets/images/project-office.jpeg" alt="So Fresh CEO Duplex" class="project-img" />
+      <div class="project-card" data-category="ongoing residential">
+        <div class="project-gallery single">
+          <img src="/assets/images/projects/croydon-gate-entrance.png" alt="Croydon Gardens Estate entrance" />
+        </div>
         <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>So Fresh CEO Duplex</h3>
-          <div class="meta">Lagos · 2013–2016</div>
-          <p>High-spec residential duplex delivered to KPIs as Lead Architect and Project Manager for the CEO of So Fresh.</p>
+          <h3>Croydon Gardens Estate Entrance Gate</h3>
+          <div class="meta">Ikorodu, Lagos · Design + Build</div>
+          <p>Entrance gate design and construction work for Croydon Gardens Estate.</p>
         </div>
       </div>
-      <div class="project-card" data-category="completed residential">
-<img src="/assets/images/project-banner.jpeg" alt="Ivory Fort Estate" class="project-img" />
+      <div class="project-card span-2" data-category="ongoing commercial residential">
+        <div class="project-gallery single">
+          <img src="/assets/images/projects/proposed-building-designs.png" alt="Proposed building design works" />
+        </div>
         <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>Ivory Fort Estate</h3>
-          <div class="meta">Lagos · 2009–2019</div>
-          <p>Multi-unit estate development spanning a decade — design and full construction supervision across multiple phases.</p>
+          <span class="status status-ongoing">Proposed</span>
+          <h3>Proposed Building Design Works</h3>
+          <div class="meta">Croydon Gardens · Ivory Fort Estate · Pearls Villa · Ikorodu City Mall</div>
+          <p>Selected residential and commercial concepts, including 4-bedroom terrace apartments and the proposed Ikorodu City Mall.</p>
         </div>
       </div>
-      <div class="project-card" data-category="completed commercial">
-<img src="/assets/images/project-roof.jpeg" alt="Fidelity Bank Matori" class="project-img" />
-        <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>Fidelity Bank Branch — Matori</h3>
-          <div class="meta">Mushin, Lagos · 2005</div>
-          <p>Full bank branch construction delivered within six months on a tight commercial timeline with no quality compromise.</p>
+      <div class="project-card span-2" data-category="ongoing commercial residential">
+        <div class="project-gallery single">
+          <img src="/assets/images/projects/interior-design-works.png" alt="Interior design works" />
         </div>
-      </div>
-      <div class="project-card" data-category="completed residential">
-<img src="/assets/images/project-interior.jpeg" alt="Governor Country Home Ondo State" class="project-img" />
         <div class="project-body">
-          <span class="status status-completed">Completed</span>
-          <h3>Governor's Country Home — Ondo State</h3>
-          <div class="meta">Ondo State · Design & Supervision</div>
-          <p>Country home of the Late Former Governor of Ondo State, His Excellency Olusegun Agagu — design and supervision team.</p>
+          <span class="status status-ongoing">Design Works</span>
+          <h3>Interior Design Works</h3>
+          <div class="meta">Selected projects · Interior Architecture</div>
+          <p>Selected interior design and space-planning works from the company profile.</p>
         </div>
       </div>
     </div>
