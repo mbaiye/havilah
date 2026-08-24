@@ -7,6 +7,43 @@
     { "label": "18-Year Lease", "amount": "Varies by space", "slots": 16, "roi": 120, "featured": true },
     { "label": "20-Year Lease", "amount": "Varies by space", "slots": 16, "roi": 150, "featured": false }
   ],
+  "flyers": [
+    {
+      "title": "Investment Overview",
+      "description": "Explore the full mixed-use building opportunity, available spaces, amenities and investment highlights.",
+      "image": "assets/images/investment-overview.jpeg",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "title": "Mini Flat (1 Bedroom)",
+      "description": "12 mini flats available with flexible 16, 18 and 20-year lease options.",
+      "image": "assets/images/investment-mini-flat.jpeg",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "title": "Studio Flat",
+      "description": "One studio flat available with flexible lease and payment-plan options.",
+      "image": "assets/images/investment-studio-flat.jpeg",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "title": "Shop / Store",
+      "description": "One shop or store available in a high-rental-potential commercial location.",
+      "image": "assets/images/investment-shop-store.jpeg",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "title": "Warehouse",
+      "description": "Two warehouse units available for long-term commercial investment.",
+      "image": "assets/images/investment-warehouse.jpeg",
+      "featured": false,
+      "visible": true
+    }
+  ],
   "spaces": [
     {
       "name": "Mini Flat (1 Bedroom)",

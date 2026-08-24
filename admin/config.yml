@@ -76,6 +76,17 @@ collections:
               - { label: "ROI % Per Annum", name: "roi", widget: "number", default: 18 }
               - { label: "Featured (highlight this tier)", name: "featured", widget: "boolean", default: false }
 
+          - label: "Investment Flyers"
+            name: "flyers"
+            widget: "list"
+            summary: "{{title}}"
+            fields:
+              - { label: "Flyer Title", name: "title", widget: "string" }
+              - { label: "Short Description", name: "description", widget: "text", required: false }
+              - { label: "Flyer Image", name: "image", widget: "image" }
+              - { label: "Featured Flyer (wide card)", name: "featured", widget: "boolean", default: false }
+              - { label: "Visible on Investment Page", name: "visible", widget: "boolean", default: true }
+
           - label: "Space Types"
             name: "spaces"
             widget: "list"

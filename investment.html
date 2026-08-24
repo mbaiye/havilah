@@ -128,6 +128,44 @@
 
     .space-card-body { padding: 1.5rem; }
 
+    .flyer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .flyer-card {
+      background: white;
+      border: 1px solid #e7ebe7;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(20, 55, 25, 0.08);
+    }
+
+    .flyer-card.featured { grid-column: span 2; }
+
+    .flyer-link {
+      display: block;
+      padding: 0.75rem;
+      background: #f3f6f3;
+    }
+
+    .flyer-card img {
+      display: block;
+      width: 100%;
+      max-height: 780px;
+      object-fit: contain;
+      margin: 0 auto;
+      background: white;
+    }
+
+    .flyer-card.featured img { max-height: 860px; }
+    .flyer-copy { padding: 1.1rem 1.25rem 1.25rem; }
+    .flyer-copy h3 { font-size: 1rem; color: var(--dark); margin-bottom: 0.35rem; }
+    .flyer-copy p { font-size: 0.84rem; color: var(--gray-text); line-height: 1.6; }
+    .flyer-empty { color: var(--gray-text); padding: 2rem 0; }
+
     .price-row {
       display: flex; justify-content: space-between;
       font-size: 0.85rem; padding: 0.5rem 0;
@@ -188,6 +226,8 @@
       .urgency-bar { flex-direction: column; gap: 0.5rem; }
       .how-step { gap: 1rem; }
       .bank-card { padding: 1rem; }
+      .flyer-grid { grid-template-columns: 1fr; }
+      .flyer-card.featured { grid-column: auto; }
     }
 
     @media (max-width: 480px) {
@@ -319,59 +359,8 @@
       <h2 class="section-title">Choose Your <span>Space Type</span></h2>
       <p class="section-subtitle">Each unit is available on a 16, 18 or 20-year lease, with outright, 6-month and 12-month payment options.</p>
     </div>
-    <div class="grid-3" data-reveal>
-      <div class="space-card">
-        <div class="space-card-header" style="background:#1B5E20;">
-          <h3>Mini Flat (1 Bedroom)</h3>
-          <div class="dim">12 units available</div>
-        </div>
-        <div class="space-card-body">
-          <div class="price-row"><span class="lbl">Annual Rent Value</span><span class="val">₦2.4m – ₦2.8m</span></div>
-          <div class="price-row"><span class="lbl">16 Years</span><span class="val">₦28m / ₦31m / ₦34m</span></div>
-          <div class="price-row"><span class="lbl">18 Years</span><span class="val">₦35m / ₦38m / ₦40m</span></div>
-          <div class="price-row"><span class="lbl">20 Years</span><span class="val">₦42m / ₦45m / ₦48m</span></div>
-          <div class="price-row"><span class="lbl">Price Order</span><span class="val">Outright / 6 Mo. / 12 Mo.</span></div>
-        </div>
-      </div>
-      <div class="space-card">
-        <div class="space-card-header">
-          <h3>Studio Flat</h3>
-          <div class="dim">1 unit available</div>
-        </div>
-        <div class="space-card-body">
-          <div class="price-row"><span class="lbl">Annual Rent Value</span><span class="val">₦1.7m – ₦2.1m</span></div>
-          <div class="price-row"><span class="lbl">16 Years</span><span class="val">₦16m / ₦19m / ₦22m</span></div>
-          <div class="price-row"><span class="lbl">18 Years</span><span class="val">₦22m / ₦25m / ₦27m</span></div>
-          <div class="price-row"><span class="lbl">20 Years</span><span class="val">₦28m / ₦31m / ₦34m</span></div>
-          <div class="price-row"><span class="lbl">Price Order</span><span class="val">Outright / 6 Mo. / 12 Mo.</span></div>
-        </div>
-      </div>
-      <div class="space-card">
-        <div class="space-card-header" style="background:var(--green-dark);">
-          <h3>Shop / Store</h3>
-          <div class="dim">1 unit available</div>
-        </div>
-        <div class="space-card-body">
-          <div class="price-row"><span class="lbl">Annual Rent Value</span><span class="val">₦1.8m – ₦2.4m</span></div>
-          <div class="price-row"><span class="lbl">16 Years</span><span class="val">₦18m / ₦21m / ₦24m</span></div>
-          <div class="price-row"><span class="lbl">18 Years</span><span class="val">₦25m / ₦27.5m / ₦30m</span></div>
-          <div class="price-row"><span class="lbl">20 Years</span><span class="val">₦30.5m / ₦33m / ₦35.5m</span></div>
-          <div class="price-row"><span class="lbl">Price Order</span><span class="val">Outright / 6 Mo. / 12 Mo.</span></div>
-        </div>
-      </div>
-      <div class="space-card">
-        <div class="space-card-header" style="background:#2E7D32;">
-          <h3>Warehouse</h3>
-          <div class="dim">2 units available</div>
-        </div>
-        <div class="space-card-body">
-          <div class="price-row"><span class="lbl">Annual Rent Value</span><span class="val">₦3.5m – ₦4m</span></div>
-          <div class="price-row"><span class="lbl">16 Years</span><span class="val">₦49m / ₦52m / ₦55m</span></div>
-          <div class="price-row"><span class="lbl">18 Years</span><span class="val">₦56m / ₦59m / ₦62m</span></div>
-          <div class="price-row"><span class="lbl">20 Years</span><span class="val">₦63m / ₦65m / ₦68m</span></div>
-          <div class="price-row"><span class="lbl">Price Order</span><span class="val">Outright / 6 Mo. / 12 Mo.</span></div>
-        </div>
-      </div>
+    <div id="flyer-grid" class="flyer-grid" data-reveal>
+      <p class="flyer-empty">Loading available spaces...</p>
     </div>
   </div>
 </section>
@@ -542,5 +531,35 @@
 
 <script src="assets/js/main.js"></script>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  const escapeHtml = (value) => String(value || '').replace(/[&<>'"]/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[character]));
+
+  fetch('_data/investment.json')
+    .then((response) => response.json())
+    .then((data) => {
+      const grid = document.getElementById('flyer-grid');
+      const flyers = (data.flyers || []).filter((flyer) => flyer.visible !== false && flyer.image);
+      if (!flyers.length) {
+        grid.innerHTML = '<p class="flyer-empty">Investment flyers will be available soon.</p>';
+        return;
+      }
+      grid.innerHTML = flyers.map((flyer) => `
+        <article class="flyer-card${flyer.featured ? ' featured' : ''}">
+          <a class="flyer-link" href="${escapeHtml(flyer.image)}" target="_blank" rel="noopener">
+            <img src="${escapeHtml(flyer.image)}" alt="${escapeHtml(flyer.title)}" loading="lazy" />
+          </a>
+          <div class="flyer-copy">
+            <h3>${escapeHtml(flyer.title)}</h3>
+            <p>${escapeHtml(flyer.description)}</p>
+          </div>
+        </article>
+      `).join('');
+    })
+    .catch(() => {
+      document.getElementById('flyer-grid').innerHTML = '<p class="flyer-empty">Investment flyers are temporarily unavailable.</p>';
+    });
+</script>
 </body>
 </html>
