@@ -135,7 +135,7 @@
 </section>
 
 <!-- BOARD OF DIRECTORS -->
-<section style="background:var(--gray-light);">
+<section id="board-section" style="background:var(--gray-light);">
   <div class="container">
     <div data-reveal style="text-align:center;margin-bottom:3rem;">
       <span class="section-label">Leadership</span>
@@ -182,7 +182,7 @@
 </section>
 
 <!-- OPERATION TEAM -->
-<section>
+<section id="operations-section">
   <div class="container">
     <div data-reveal style="margin-bottom:2.5rem;">
       <span class="section-label">Our People</span>
@@ -281,5 +281,22 @@
 
 <script src="assets/js/main.js"></script>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  fetch('_data/about.json').then((response) => response.json()).then((data) => {
+    const story = document.querySelector('#board-section').parentElement.querySelector('section p');
+    const storyBlocks = document.querySelectorAll('body > section:first-of-type .grid-2 > div:first-child p');
+    [data.story_p1, data.story_p2, data.story_p3].forEach((copy, index) => { if (storyBlocks[index] && copy) storyBlocks[index].textContent = copy; });
+  });
+  const teamEscape = (value) => String(value || '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+  fetch('_data/team.json').then((response) => response.json()).then((data) => {
+    const members = (data.members || []).sort((a, b) => (a.order || 99) - (b.order || 99));
+    const board = members.filter((member) => member.department === 'board');
+    const operations = members.filter((member) => member.department === 'operations');
+    const teamCard = (member) => `<div class="team-card"><div class="team-avatar">${teamEscape(member.initials || member.name.split(' ').map((part) => part[0]).slice(0, 2).join(''))}</div><h3>${teamEscape(member.name)}</h3><div class="role">${teamEscape(member.role)}</div><p>${teamEscape(member.bio || `${member.qualifications || ''}`)}</p></div>`;
+    const opsRow = (member) => `<div class="ops-row"><div class="ops-icon">•</div><div><h4>${teamEscape(member.name)}</h4><span>${teamEscape(member.role)}${member.qualifications ? ` — ${teamEscape(member.qualifications)}` : ''}</span></div></div>`;
+    document.querySelector('#board-section .grid-2').innerHTML = board.map(teamCard).join('');
+    document.querySelector('#operations-section .grid-2').innerHTML = `<div>${operations.slice(0, Math.ceil(operations.length / 2)).map(opsRow).join('')}</div><div>${operations.slice(Math.ceil(operations.length / 2)).map(opsRow).join('')}</div>`;
+  });
+</script>
 </body>
 </html>

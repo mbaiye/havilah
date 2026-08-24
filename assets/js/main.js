@@ -1,5 +1,30 @@
 // Havilah Image Developments Ltd - Main JS
 
+// Shared company details are maintained through the CMS Company Info entry.
+fetch('_data/company.json')
+  .then((response) => response.json())
+  .then((company) => {
+    if (company.phone) {
+      document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+        link.href = `tel:${company.phone}`;
+        if (/\d/.test(link.textContent)) link.textContent = company.phone;
+      });
+    }
+    if (company.email) {
+      document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+        link.href = `mailto:${company.email}`;
+        if (link.textContent.includes('@')) link.textContent = company.email;
+      });
+    }
+    if (company.address) {
+      const address = company.address.split('\n').join('<br>');
+      document.querySelectorAll('.footer p').forEach((paragraph) => {
+        if (paragraph.textContent.includes('Ijaoye Street')) paragraph.innerHTML = address;
+      });
+    }
+  })
+  .catch(() => {});
+
 // ── Mobile nav toggle ──
 const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');

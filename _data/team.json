@@ -1,0 +1,15 @@
+{
+  "members": [
+    { "name": "Arc. Folorunsho Adeoluwa Samuel, MNIA, MJF", "role": "Managing Director / Lead Architect & Project Manager", "department": "board", "qualifications": "B.ARCH; M.ARCH; CPMP; ACPM", "bio": "A visionary Architect and certified Project Manager with over 15 years of experience delivering high-impact residential and commercial projects.", "initials": "FA", "order": 1 },
+    { "name": "Mrs. Adeola Anthony-Obi", "role": "Director - Interior & Landscape Architecture", "department": "board", "qualifications": "M.Arch Interior Architecture", "bio": "A dynamic Interior Architect with 18+ years of experience creating spaces that enhance wellness, sustainability and user experience.", "initials": "AA", "order": 2 },
+    { "name": "Engr. Biobaku Oluwale Josiah, MNSE, MACEN, COREL", "role": "Director - Civil & Structural Engineering", "department": "board", "qualifications": "HND Civil Engineering; B.ENG; COREL", "bio": "A civil engineering professional, member of MNSE and ACEN, and registered engineer with COREN.", "initials": "BO", "order": 3 },
+    { "name": "Miss Orjiene Oluchi Sandra", "role": "Company Secretary / Head of Human Resources", "department": "board", "qualifications": "B.Sc.; M.Sc. Business Administration", "bio": "A human resources professional specialising in talent acquisition, HR policy, compensation design and organisational development.", "initials": "OS", "order": 4 },
+    { "name": "Olumide Gbemi Ehinmitan, Esq.", "role": "Company Lawyer", "department": "board", "qualifications": "Property Law", "bio": "A seasoned legal practitioner specialising in property law and providing legal value and guidance to clients in Nigeria and abroad.", "initials": "OE", "order": 5 },
+    { "name": "Engr. Bushari Adeshina", "role": "Site Engineer", "department": "operations", "qualifications": "", "bio": "", "initials": "BA", "order": 1 },
+    { "name": "Q.S. Oke Olubiyi R.", "role": "Quantity Surveyor", "department": "operations", "qualifications": "Dip Q.S.; MNIQS; RQS", "bio": "", "initials": "OO", "order": 2 },
+    { "name": "Mr. Kunle Adenuga", "role": "Finance / Account", "department": "operations", "qualifications": "", "bio": "", "initials": "KA", "order": 3 },
+    { "name": "Builder Wale Olanrewaju S.", "role": "Site Supervisor", "department": "operations", "qualifications": "HND Building", "bio": "", "initials": "WO", "order": 4 },
+    { "name": "Mr. Adeogun Olabode", "role": "Electrical Engineer", "department": "operations", "qualifications": "", "bio": "", "initials": "AO", "order": 5 },
+    { "name": "Seun Badejo", "role": "Procurement", "department": "operations", "qualifications": "", "bio": "", "initials": "SB", "order": 6 }
+  ]
+}

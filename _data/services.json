@@ -1,0 +1,24 @@
+{
+  "page_title": "Our Services",
+  "page_intro": "End-to-end project management, architecture, and real estate investment services.",
+  "section_title": "Everything You Need, Under One Roof",
+  "section_intro": "From project initiation through to handover, Havilah manages every phase with precision, accountability and innovation.",
+  "services": [
+    { "title": "Project Management", "items": ["PM Plan, RACI matrix and communication plan", "Reporting cadence and stakeholder coordination", "Master schedule and milestone tracking", "Cost baseline, cash-flow and earned-value tracking", "Risk management and proactive issue resolution"] },
+    { "title": "Architecture & Design", "items": ["Concept design and schematic planning", "Design coordination across all disciplines", "Permits and regulatory approvals", "Interior architecture and space planning", "Landscape architecture and external works"] },
+    { "title": "Procurement & Tender", "items": ["Tender strategy development", "Bid documentation and analysis", "Clarifications and negotiations with contractors", "Award and contract management", "Quantity surveying and cost control"] },
+    { "title": "Construction Management", "items": ["Site mobilization and HSE plan", "QA/QC regime and quality standards", "Construction supervision and coordination", "Progress meetings and minutes", "Testing, commissioning and snag management"] },
+    { "title": "Real Estate Investment", "items": ["Structured investment opportunity design", "Legal agreements and subscription forms", "16-20 year lease options with transparent reporting", "Long-lease commercial and residential units", "Investor fund accountability and management"] },
+    { "title": "Close-out & Handover", "items": ["Final inspection and defects management", "As-built documentation", "Commissioning and testing sign-off", "Keys, warranties and maintenance manuals", "Post-handover support and facility management planning"] }
+  ],
+  "methodology_title": "A Structured Project Lifecycle",
+  "methodology_intro": "Havilah Image Development Ltd adopts a structured project management lifecycle that ensures projects are delivered on time, within budget and to the highest quality standards.",
+  "lifecycle": [
+    { "title": "Initiation & Mobilization", "description": "Project brief, stakeholder alignment, team mobilization, site assessment and preliminary planning." },
+    { "title": "Design Management & Permitting", "description": "Architectural concept, design coordination, regulatory submissions and approval management." },
+    { "title": "Procurement & Award", "description": "Tender documentation, bid analysis, negotiation and formal contract award." },
+    { "title": "Construction Management", "description": "Site mobilization, HSE, QA/QC, supervision, reporting and stakeholder coordination." },
+    { "title": "Testing & Commissioning", "description": "Testing of systems and services, snag management and defects resolution." },
+    { "title": "Close-out & Handover", "description": "Final inspections, as-built documentation, warranties, manuals and formal handover." }
+  ]
+}

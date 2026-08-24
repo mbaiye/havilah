@@ -533,5 +533,13 @@
 
 <script src="assets/js/main.js"></script>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  fetch('_data/home.json').then((response) => response.json()).then((data) => {
+    const heroHeading = document.querySelector('.hero h1');
+    const heroText = document.querySelector('.hero p');
+    if (heroHeading && data.hero_headline) heroHeading.textContent = data.hero_headline;
+    if (heroText && data.hero_subtext) heroText.textContent = data.hero_subtext;
+  });
+</script>
 </body>
 </html>

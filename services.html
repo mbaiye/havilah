@@ -332,5 +332,21 @@
 
 <script src="assets/js/main.js"></script>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  const servicesEscape = (value) => String(value || '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+  fetch('_data/services.json').then((response) => response.json()).then((data) => {
+    document.querySelector('.page-header h1').textContent = data.page_title;
+    document.querySelector('.page-header p').textContent = data.page_intro;
+    const section = document.querySelector('section .container');
+    section.querySelector('.section-title').textContent = data.section_title;
+    section.querySelector('.section-subtitle').textContent = data.section_intro;
+    const grid = section.querySelector('.grid-2');
+    grid.innerHTML = (data.services || []).map((service) => `<div class="service-detail"><h3>${servicesEscape(service.title)}</h3><ul>${(service.items || []).map((item) => `<li>${servicesEscape(item)}</li>`).join('')}</ul></div>`).join('');
+    const lifecycleSection = document.querySelectorAll('section')[1];
+    lifecycleSection.querySelector('.section-title').textContent = data.methodology_title;
+    lifecycleSection.querySelector('p').textContent = data.methodology_intro;
+    lifecycleSection.querySelector('.lifecycle-steps').innerHTML = (data.lifecycle || []).map((step, index) => `<div class="lifecycle-step"><div class="step-num">${index + 1}</div><div class="step-content"><h3>${servicesEscape(step.title)}</h3><p>${servicesEscape(step.description)}</p></div></div>`).join('');
+  });
+</script>
 </body>
 </html>
