@@ -3,300 +3,358 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — Havilah Image Developments Ltd</title>
-  <meta name="description" content="Learn about Havilah Image Developments Ltd — our story, board of directors, and expert operation team." />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>About Us & Leadership — Havilah Image Developments Ltd</title>
+  <meta name="description" content="Meet the architect-led leadership, board of directors, and project management team driving Havilah Image Developments Ltd across Nigeria." />
+  <link rel="canonical" href="https://havilah.ng/about.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://havilah.ng/about.html" />
+  <meta property="og:title" content="About Us & Leadership — Havilah Image Developments Ltd" />
+  <meta property="og:description" content="15+ years of architect-led property development, corporate governance, and engineering integrity." />
+  <meta property="og:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+  <meta property="og:site_name" content="Havilah Image Developments Ltd" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Havilah Image Developments" />
+  <meta name="twitter:description" content="Meet our board of directors and technical operations team." />
+  <meta name="twitter:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    [data-reveal] {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    [data-reveal].revealed { opacity: 1; transform: none; }
-
-    .team-card {
-      background: white;
-      border-radius: 14px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-      padding: 2rem;
-      border-top: 5px solid var(--green-main);
-      transition: transform 0.2s;
-    }
-    .team-card:hover { transform: translateY(-4px); }
-
-    .team-avatar {
-      width: 70px; height: 70px;
-      border-radius: 50%;
-      background: var(--green-pale);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1rem;
-      font-size: 1.6rem; font-weight: 800;
-      color: var(--green-main);
-    }
-
-    .team-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
-    .team-card .role { font-size: 0.8rem; color: var(--green-main); font-weight: 600; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .team-card p { font-size: 0.86rem; color: var(--gray-text); line-height: 1.65; }
-
-    .ops-row {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
-      margin-bottom: 0.75rem;
-    }
-    .ops-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ops-icon svg { width: 20px; height: 20px; stroke: var(--green-main); }
-    .ops-row h4 { font-size: 0.92rem; font-weight: 700; color: var(--dark); }
-    .ops-row span { font-size: 0.8rem; color: var(--gray-text); }
-
-    .value-card {
-      background: var(--green-main);
-      color: white;
-      border-radius: 12px;
-      padding: 1.75rem;
-      text-align: center;
-    }
-    .value-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .value-card p { font-size: 0.85rem; color: #c8e6c9; }
-    @media (max-width: 768px) {
-      .team-card { padding: 1.5rem; }
-      .ops-row { padding: 0.9rem 1rem; }
-      .value-card { padding: 1.25rem; }
-    }
-
-    @media (max-width: 480px) {
-      .team-avatar { width: 56px; height: 56px; font-size: 1.3rem; }
-    }
-  </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-brand">
-    <img src="/assets/images/logo.png" alt="Havilah Logo" style="height:44px;width:auto;border-radius:6px;" />
-    <span>HAVILAH<small>Image Developments Ltd</small></span>
-  </a>
-  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="investment.html">Invest</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-  </ul>
-</nav>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- PAGE HEADER -->
-<div class="page-header">
-  <h1>About Havilah Image Developments</h1>
-  <p>Architect-led. Results-driven. Trusted across Nigeria for 15+ years.</p>
-</div>
+<!-- ── NAVBAR ── -->
+<header>
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container container-wide">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand" aria-label="Havilah Image Developments Ltd Home">
+          <img src="assets/images/logo.png" alt="Havilah Image Developments Corporate Logo" />
+          <div class="brand-text">
+            <span class="brand-title">HAVILAH</span>
+            <span class="brand-subtitle">Image Developments Ltd</span>
+          </div>
+        </a>
 
-<!-- ABOUT STORY -->
-<section>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-menu">
+          <div class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
+
+        <ul class="nav-menu" id="primary-nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link active" aria-current="page">About Us</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="investment.html" class="nav-link">Investments</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          
+          <li class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-gold btn-sm">Request Consultation</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="contact.html" class="nav-cta">
+            <span>Get a Quote</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <!-- ── PAGE BANNER ── -->
+  <section class="page-banner" aria-labelledby="about-banner-heading">
+    <div class="page-banner-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-banner-content" data-reveal>
+        <span class="section-label section-label-gold">15+ Years Building Excellence</span>
+        <h1 id="about-banner-heading">About Havilah Image Developments</h1>
+        <p>
+          An architect-led property development and construction management firm delivering enduring landmarks and superior real estate investment returns across Nigeria.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMPANY STORY ── -->
+  <section style="background-color: var(--slate-50);" aria-labelledby="company-heritage-heading">
+    <div class="container">
+      <div class="grid-2" style="align-items: center;" data-reveal>
+        <div>
+          <span class="section-label">Our Heritage</span>
+          <h2 id="company-heritage-heading" class="section-title">Architect-Led <span>Project Mastery</span></h2>
+          <p style="color: var(--slate-700); line-height: 1.8; margin-bottom: 1.25rem;">
+            Havilah Image Developments Ltd was established to redefine how built environment projects are conceptualized, engineered, and executed in Nigeria. With over 15 years of industry leadership, our practice bridges the critical divide between bold architectural aesthetics and rigorous construction cost control.
+          </p>
+          <p style="color: var(--slate-700); line-height: 1.8; margin-bottom: 1.25rem;">
+            Incorporated under the Companies and Allied Matters Act (RC 1492175), we have successfully executed multi-unit residential estates, premier commercial spaces, and institutional facilities across Lagos and Port Harcourt.
+          </p>
+          <p style="color: var(--slate-700); line-height: 1.8;">
+            Our multidisciplinary approach combines architectural design, structural engineering, statutory permitting, and hands-on site management under a single accountable banner.
+          </p>
+        </div>
+
+        <div>
+          <aside class="project-card" style="background: var(--slate-900); color: var(--white); border-radius: var(--radius-xl); padding: 3rem 2.5rem; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.1);" aria-label="Corporate Mission and Vision">
+            <div style="margin-bottom: 2rem;">
+              <div style="color: var(--gold-400); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">OUR MISSION</div>
+              <p style="color: var(--slate-300); font-size: 0.95rem; line-height: 1.7;">
+                To deliver world-class, cost-efficient, and structurally sound architectural developments that maximize asset value for owners and institutional investors.
+              </p>
+            </div>
+
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+              <div style="color: var(--emerald-300); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">OUR VISION</div>
+              <p style="color: var(--slate-300); font-size: 0.95rem; line-height: 1.7;">
+                To be West Africa’s most trusted architect-led project management and turnkey development firm, recognized for structural integrity and investment yield.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CORE VALUES ── -->
+  <section style="background: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);" aria-labelledby="core-values-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label section-label-gold">Our Guiding Pillars</span>
+        <h2 id="core-values-heading" class="section-title">Values That <span>Define Every Build</span></h2>
+        <p class="section-subtitle">
+          The standards that govern our architectural drafting, procurement, contractor oversight, and investor relations.
+        </p>
+      </div>
+
+      <div class="grid-4" data-reveal>
+        <article class="project-card" style="padding: 2rem; text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;" aria-hidden="true">📐</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--slate-900);">Architectural Precision</h3>
+          <p style="font-size: 0.85rem; color: var(--slate-600);">Exact blueprints, spatial efficiency, and engineering calculations with zero guesswork.</p>
+        </article>
+
+        <article class="project-card" style="padding: 2rem; text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;" aria-hidden="true">🛡️</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--slate-900);">Structural Integrity</h3>
+          <p style="font-size: 0.85rem; color: var(--slate-600);">Tested construction materials, certified structural steel, and uncompromising safety protocols.</p>
+        </article>
+
+        <article class="project-card" style="padding: 2rem; text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;" aria-hidden="true">💰</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--slate-900);">Financial Integrity</h3>
+          <p style="font-size: 0.85rem; color: var(--slate-600);">Transparent bill of quantities (BOQ), verified cost benchmarking, and strict budget adherence.</p>
+        </article>
+
+        <article class="project-card" style="padding: 2rem; text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;" aria-hidden="true">⏱️</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--slate-900);">Timely Delivery</h3>
+          <p style="font-size: 0.85rem; color: var(--slate-600);">Critical-path scheduling and milestone-linked execution to ensure handovers happen on time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOARD OF DIRECTORS ── -->
+  <section style="background-color: var(--slate-50);" aria-labelledby="board-directors-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label">Executive Governance</span>
+        <h2 id="board-directors-heading" class="section-title">Board of <span>Directors</span></h2>
+        <p class="section-subtitle">
+          Seasoned professionals providing strategic direction, legal compliance, and engineering governance.
+        </p>
+      </div>
+
+      <div id="board-grid" class="grid-3" data-reveal>
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--slate-500);">
+          Loading board directory...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OPERATIONS TEAM ── -->
+  <section style="background: var(--white); border-top: 1px solid var(--border-light);" aria-labelledby="ops-team-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label section-label-gold">Technical Execution</span>
+        <h2 id="ops-team-heading" class="section-title">Operations & <span>Project Management Team</span></h2>
+        <p class="section-subtitle">
+          Our on-site project managers, structural engineers, quantity surveyors, and legal advisors.
+        </p>
+      </div>
+
+      <div id="ops-grid" class="grid-2" data-reveal>
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--slate-500);">
+          Loading operations team...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <div class="cta-band-luxury" aria-labelledby="cta-about-heading">
+    <div class="container" data-reveal>
+      <h2 id="cta-about-heading" class="cta-band-title">Partner with an Architect-Led Development Practice</h2>
+      <p class="cta-band-subtitle">
+        Let’s discuss your construction timeline, land development feasibility, or investment allocation.
+      </p>
+      <div class="cta-actions-group">
+        <a href="contact.html" class="btn btn-gold btn-lg">Schedule Consultation</a>
+        <a href="projects.html" class="btn btn-outline-light btn-lg">Explore Completed Projects</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer-luxury" role="contentinfo">
   <div class="container">
-    <div class="grid-2" style="align-items:center;gap:4rem;" data-reveal>
-      <div>
-        <span class="section-label">Our Story</span>
-        <h2 class="section-title">A Vision Built on <span>Accountability & Excellence</span></h2>
-        <p style="color:var(--gray-text);margin-bottom:1rem;line-height:1.8;">Havilah Image Development Ltd is an architect-led project management practice with 15+ years of experience delivering residential, commercial, and institutional projects across Nigeria.</p>
-        <p style="color:var(--gray-text);margin-bottom:1rem;line-height:1.8;">We coordinate all stakeholders — from client teams to consultants and contractors — to drive clarity, accountability, and progress at every phase of a project.</p>
-        <p style="color:var(--gray-text);line-height:1.8;">Our seasoned professionals provide excellent services designed to meet the market need for viable, safe and profitable investment opportunities. We work through uncompromised values of accountability for investor funds, proficiency, integrity, consistency in quality and innovation.</p>
-      </div>
-      <div class="grid-2" style="gap:1rem;">
-        <div class="value-card">
-          <h3>Accountability</h3>
-          <p>Full transparency on investor funds and project financials at every stage.</p>
-        </div>
-        <div class="value-card" style="background:var(--green-dark);">
-          <h3>Proficiency</h3>
-          <p>Expert execution across architecture, engineering, QS, and legal domains.</p>
-        </div>
-        <div class="value-card" style="background:var(--green-dark);">
-          <h3>Integrity</h3>
-          <p>Honest dealings with clients, investors, contractors and all stakeholders.</p>
-        </div>
-        <div class="value-card">
-          <h3>Innovation</h3>
-          <p>Fresh approaches to design, project delivery and investment structuring.</p>
+    <div class="footer-grid-luxury">
+      <div class="footer-col">
+        <h4>Havilah Image Developments</h4>
+        <p class="footer-desc">
+          An architect-led project management and construction practice delivering residential, commercial, and institutional projects across Nigeria with 15+ years of proven expertise.
+        </p>
+        <div class="footer-rc-badge">
+          <span aria-hidden="true">🏛️</span>
+          <span>RC 1492175 · Incorporated May 2018</span>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- BOARD OF DIRECTORS -->
-<section id="board-section" style="background:var(--gray-light);">
-  <div class="container">
-    <div data-reveal style="text-align:center;margin-bottom:3rem;">
-      <span class="section-label">Leadership</span>
-      <h2 class="section-title">Board of <span>Directors</span></h2>
-        <p class="section-subtitle" style="margin:0 auto;">Our leadership team combines expertise across architecture, engineering, interior design, law and human resources.</p>
-    </div>
-    <div class="grid-2" data-reveal style="gap:2rem;">
-      <div class="team-card">
-        <div class="team-avatar">FA</div>
-        <h3>Arc. Folorunsho Adeoluwa Samuel, MNIA, MJF</h3>
-        <div class="role">Managing Director / Lead Architect & Project Manager</div>
-        <p>A visionary Architect and certified Project Manager with over 15 years of experience delivering high-impact residential and commercial projects. He holds B.Sc. and M.Arch. degrees from Obafemi Awolowo University, plus a PGD in Project Management and Basic and Advanced Certificates in Leadership Development from Daystar Leadership Academy. He is licensed by ARCON, a member of the Nigeria Institute of Architects, and also works as a Realtor, Marketing and Business Development Consultant, and Leadership and Organizational Consultant.</p>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Company</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="projects.html">Project Portfolio</a></li>
+          <li><a href="investment.html">Investment Plans</a></li>
+          <li><a href="contact.html">Contact & Consultation</a></li>
+        </ul>
       </div>
-      <div class="team-card">
-        <div class="team-avatar">AA</div>
-        <h3>Mrs. Adeola Anthony-Obi</h3>
-        <div class="role">Director — Interior & Landscape Architecture</div>
-        <p>A dynamic Interior Architect with 18+ years of experience creating spaces that enhance wellness, sustainability, and user experience for residential, commercial, and hospitality clients. M.Arch (Interior Architecture) from OAU; certified by Decor &amp; Rainbow Academy and Decor Group Manchester, UK. Strengths in project management, client relations, space planning and décor.</p>
+
+      <div class="footer-col">
+        <h4>Banking Details</h4>
+        <div class="footer-bank-box">
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">First City Monument Bank (FCMB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-fcmb>6070789013</strong>
+            </div>
+          </div>
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">Guaranty Trust Bank (GTB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-gtb>0427250739</strong>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="team-card">
-        <div class="team-avatar">BO</div>
-        <h3>Engr. Biobaku Oluwale Josiah, MNSE, MACEN, COREL</h3>
-        <div class="role">Director — Civil & Structural Engineering</div>
-        <p>Graduate of Civil Engineering from the Federal Polytechnic, Ilaro. Member of the Nigerian Society of Engineers (MNSE M15390), member of ACEN, and registered engineer with COREN (R.12586). Former Senior Engineer at EAI Design Partnership, Lagos (1995–2003), responsible for the design, supervision and management of key projects.</p>
-      </div>
-      <div class="team-card">
-        <div class="team-avatar">OS</div>
-        <h3>Miss Orjiene Oluchi Sandra</h3>
-        <div class="role">Company Secretary / Head of Human Resources</div>
-        <p>Graduate of University of Lagos; certified by American Council of Training and Development in Human Resources Management. Specialisations in recruitment, labour and employment, compensation and benefits, and training and development. Holds certification from Nigeria Learning Passport. Expert in talent acquisition, HR policy, compensation design and Organisation Development.</p>
+
+      <div class="footer-col">
+        <h4>Head Office</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p data-bind-address>
+            7, Ijaoye Street (1st floor)<br>
+            Near WAEC, Jibowu, Yaba<br>
+            Lagos State, Nigeria
+          </p>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:09133329547" data-bind-phone>09133329547</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:hidlimited2015@gmail.com" data-bind-email>hidlimited2015@gmail.com</a>
+        </div>
       </div>
     </div>
 
-    <!-- Lawyer -->
-    <div style="margin-top:2rem;" data-reveal>
-      <div class="team-card" style="max-width:600px;margin:0 auto;">
-        <div class="team-avatar">OE</div>
-        <h3>Olumide Gbemi Ehinmitan, Esq.</h3>
-        <div class="role">Company Lawyer</div>
-        <p>A seasoned legal practitioner with close to a decade of experience in legal practice, specialising in property law. A graduate of Obafemi Awolowo University, she provides legal value and guidance to clients in Nigeria and abroad with professionalism, integrity and strong client service.</p>
-      </div>
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved. · RC 1492175 · Federal Republic of Nigeria</span>
+      <a href="admin/index.html" style="color: var(--slate-500); font-size: 0.8rem; text-decoration: none;" title="Staff Management Portal">Staff / Admin Login</a>
     </div>
-  </div>
-</section>
-
-<!-- OPERATION TEAM -->
-<section id="operations-section">
-  <div class="container">
-    <div data-reveal style="margin-bottom:2.5rem;">
-      <span class="section-label">Our People</span>
-      <h2 class="section-title">Operation <span>Team</span></h2>
-      <p class="section-subtitle">A multidisciplinary team of licensed professionals covering every aspect of project delivery.</p>
-    </div>
-    <div class="grid-2" data-reveal>
-      <div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z"/><rect x="3" y="10" width="18" height="11" rx="1" stroke-width="2" fill="none"/></svg></div>
-          <div><h4>Arc. Folorunsho Adeoluwa S., MNIA, MJF</h4><span>Architect / Project Manager — B.ARCH; M.ARCH; CPMP; ACPM</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M8 21v-5h3v5m2 0v-5h3v5M8 10h.01M12 10h.01M16 10h.01"/></svg></div>
-          <div><h4>Engr. Bushari Adeshina</h4><span>Site Engineer</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
-          <div><h4>Mrs. Adeola Anthony-Obi</h4><span>Interior / Landscape Architect</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <div><h4>Engr. Biobaku Oluwale Josiah, MNSE, MACEN, COREL</h4><span>Civil / Structural Engineer — HND Civil Engineering; B.ENG; COREL</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
-          <div><h4>Q.S. Oke Olubiyi R.</h4><span>Quantity Surveyor — Dip Q.S.; MNIQS; RQS</span></div>
-        </div>
-      </div>
-      <div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg></div>
-          <div><h4>Mr. Kunle Adenuga</h4><span>Finance / Account</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg></div>
-          <div><h4>Miss Orjiene Oluchi Sandra</h4><span>Sales / Marketing — B.Sc.; M.Sc. Business Administration</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg></div>
-          <div><h4>Builder Wale Olanrewaju S.</h4><span>Site Supervisor — HND Building</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
-          <div><h4>Mr. Adeogun Olabode</h4><span>Electrical Engineer</span></div>
-        </div>
-        <div class="ops-row">
-          <div class="ops-icon"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
-          <div><h4>Seun Badejo</h4><span>Procurement</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta-band">
-  <h2>Work with Nigeria's Best Project Managers</h2>
-  <p>From design to delivery, we handle it all. Let's discuss your next project.</p>
-  <div class="btn-actions">
-    <a href="contact.html" class="btn btn-gold">Get In Touch</a>
-    <a href="services.html" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5);">Our Services</a>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <h4>Havilah Image Developments Ltd</h4>
-      <p>An architect-led project management practice delivering residential, commercial and institutional projects across Nigeria with 15+ years of proven expertise.</p>
-      <p style="margin-top:1rem;">RC 1492175 · Incorporated May 2018</p>
-    </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="services.html">Our Services</a></li>
-        <li><a href="projects.html">Past Projects</a></li>
-        <li><a href="investment.html">Investment Plans</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>7, Ijaoye Street (1st floor)<br>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
-      <p style="margin-top:0.75rem;"><a href="tel:09133329547">09133329547</a></p>
-      <p><a href="mailto:hidlimited2015@gmail.com">hidlimited2015@gmail.com</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved.</span>
-    <span>RC 1492175 · Federal Republic of Nigeria</span>
   </div>
 </footer>
 
+<script src="assets/js/data-store.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
-  fetch('_data/about.json').then((response) => response.json()).then((data) => {
-    const story = document.querySelector('#board-section').parentElement.querySelector('section p');
-    const storyBlocks = document.querySelectorAll('body > section:first-of-type .grid-2 > div:first-child p');
-    [data.story_p1, data.story_p2, data.story_p3].forEach((copy, index) => { if (storyBlocks[index] && copy) storyBlocks[index].textContent = copy; });
-  });
-  const teamEscape = (value) => String(value || '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
-  fetch('_data/team.json').then((response) => response.json()).then((data) => {
-    const members = (data.members || []).sort((a, b) => (a.order || 99) - (b.order || 99));
-    const board = members.filter((member) => member.department === 'board');
-    const operations = members.filter((member) => member.department === 'operations');
-    const teamCard = (member) => `<div class="team-card"><div class="team-avatar">${teamEscape(member.initials || member.name.split(' ').map((part) => part[0]).slice(0, 2).join(''))}</div><h3>${teamEscape(member.name)}</h3><div class="role">${teamEscape(member.role)}</div><p>${teamEscape(member.bio || `${member.qualifications || ''}`)}</p></div>`;
-    const opsRow = (member) => `<div class="ops-row"><div class="ops-icon">•</div><div><h4>${teamEscape(member.name)}</h4><span>${teamEscape(member.role)}${member.qualifications ? ` — ${teamEscape(member.qualifications)}` : ''}</span></div></div>`;
-    document.querySelector('#board-section .grid-2').innerHTML = board.map(teamCard).join('');
-    document.querySelector('#operations-section .grid-2').innerHTML = `<div>${operations.slice(0, Math.ceil(operations.length / 2)).map(opsRow).join('')}</div><div>${operations.slice(Math.ceil(operations.length / 2)).map(opsRow).join('')}</div>`;
-  });
+  const escapeHtml = (str) => String(str || '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+
+  async function loadTeamData() {
+    if (!window.HavilahDataStore) return;
+    const data = await window.HavilahDataStore.getCollection('team');
+    if (!data || !data.members) return;
+
+    const board = data.members.filter(m => m.department === 'board');
+    const ops = data.members.filter(m => m.department !== 'board');
+
+    const boardContainer = document.getElementById('board-grid');
+    const opsContainer = document.getElementById('ops-grid');
+
+    if (boardContainer) {
+      boardContainer.innerHTML = board.map(m => {
+        const initials = m.initials || m.name.split(' ').map(n => n[0]).slice(0, 2).join('');
+        const avatarHtml = m.photo ? `<img src="${m.photo}" alt="${escapeHtml(m.name)} portrait" />` : initials;
+
+        return `
+          <article class="team-member-card">
+            <div class="team-avatar-box">
+              ${avatarHtml}
+            </div>
+            <h3 class="team-member-name">${escapeHtml(m.name)}</h3>
+            <div class="team-member-role">${escapeHtml(m.role)}</div>
+            ${m.qualifications ? `<div class="team-member-qual">${escapeHtml(m.qualifications)}</div>` : ''}
+            <p class="team-member-bio">${escapeHtml(m.bio || '')}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    if (opsContainer) {
+      opsContainer.innerHTML = ops.map(m => {
+        const initials = m.initials || m.name.split(' ').map(n => n[0]).slice(0, 2).join('');
+        return `
+          <article class="project-card" style="padding: 1.75rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--emerald-50); color: var(--emerald-800); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; flex-shrink: 0; border: 1px solid rgba(45,122,100,0.2);">
+              ${initials}
+            </div>
+            <div>
+              <h4 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.2rem;">${escapeHtml(m.name)}</h4>
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--emerald-600); text-transform: uppercase; margin-bottom: 0.5rem;">${escapeHtml(m.role)}</div>
+              <p style="font-size: 0.88rem; color: var(--slate-600); line-height: 1.6;">${escapeHtml(m.bio || '')}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadTeamData);
 </script>
+
 </body>
 </html>

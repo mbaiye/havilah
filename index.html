@@ -3,543 +3,601 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Havilah Image Developments Ltd — Building Excellence</title>
-  <meta name="description" content="Havilah Image Developments Ltd — Architect-led project management firm with 15+ years delivering residential, commercial and institutional projects in Nigeria." />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Havilah Image Developments Ltd — Architect-Led Design & Construction Practice</title>
+  <meta name="description" content="Havilah Image Developments Ltd is an architect-led project management and construction firm with 15+ years delivering residential, commercial, and institutional excellence across Nigeria." />
+  <link rel="canonical" href="https://havilah.ng/" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://havilah.ng/" />
+  <meta property="og:title" content="Havilah Image Developments Ltd — Architect-Led Design & Construction" />
+  <meta property="og:description" content="15+ years delivering residential, commercial, and institutional construction excellence and high-yield real estate investments across Nigeria." />
+  <meta property="og:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+  <meta property="og:site_name" content="Havilah Image Developments Ltd" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Havilah Image Developments Ltd — Building Excellence" />
+  <meta name="twitter:description" content="Architect-led project management and turnkey construction across Nigeria." />
+  <meta name="twitter:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      background: linear-gradient(135deg, rgba(27,94,32,0.92) 0%, rgba(46,125,50,0.85) 50%, rgba(76,175,80,0.7) 100%),
-                  url('assets/images/hero-bg.jpg') center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      padding: 6rem 2rem 4rem;
-      color: white;
-    }
 
-    .hero-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(249,168,37,0.2);
-      border: 1px solid rgba(249,168,37,0.5);
-      color: #FFD54F;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
-      border-radius: 50px;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 span {
-      color: #81C784;
-    }
-
-    .hero p {
-      font-size: 1.05rem;
-      color: #c8e6c9;
-      margin-bottom: 2rem;
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .hero-card {
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 16px;
-      padding: 2rem;
-    }
-
-    .hero-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 1.25rem;
-      color: white;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-      padding-bottom: 0.75rem;
-    }
-
-    .invest-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .invest-row:last-child { border: none; }
-
-    .invest-row .label { color: #a5d6a7; font-size: 0.85rem; }
-    .invest-row .value { color: white; font-weight: 700; font-size: 0.95rem; }
-    .invest-row .roi { background: #F9A825; color: #1a1a1a; font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem; border-radius: 50px; }
-
-    .hero-card .btn {
-      width: 100%;
-      text-align: center;
-      margin-top: 1.25rem;
-    }
-
-    /* ── TRUST BAR ── */
-    .trust-bar {
-      background: white;
-      padding: 1.25rem 2rem;
-      border-bottom: 1px solid #e0e0e0;
-    }
-
-    .trust-bar-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #444;
-    }
-
-    .trust-item svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--green-main);
-    }
-
-    /* ── STATS ── */
-    .stats-section {
-      background: var(--green-main);
-      padding: 4rem 2rem;
-    }
-
-    .stats-grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-      text-align: center;
-    }
-
-    .stat-item .num {
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: white;
-      line-height: 1;
-    }
-
-    .stat-item .lbl {
-      font-size: 0.85rem;
-      color: #c8e6c9;
-      margin-top: 0.4rem;
-    }
-
-    .stat-divider {
-      width: 1px;
-      background: rgba(255,255,255,0.2);
-    }
-
-    /* ── SERVICES PREVIEW ── */
-    .service-card {
-      border-radius: 12px;
-      padding: 2rem;
-      background: white;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-      border-top: 4px solid var(--green-main);
-      transition: transform 0.2s;
-    }
-
-    .service-card:hover { transform: translateY(-5px); }
-
-    .service-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-      color: var(--dark);
-    }
-
-    .service-card p {
-      font-size: 0.88rem;
-      color: var(--gray-text);
-      line-height: 1.6;
-    }
-
-    /* ── PROJECT PREVIEW ── */
-    .project-thumb {
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      position: relative;
-    }
-
-    .project-thumb img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(transparent, rgba(27,94,32,0.9));
-      padding: 1rem;
-      color: white;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-
-    /* ── REVEAL ANIMATION ── */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    [data-reveal].revealed {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (max-width: 768px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat-divider { display: none; }
-      .hero { padding: 5rem 1rem 3rem; }
-      .hero-actions { flex-direction: column; }
-      .hero-actions .btn { text-align: center; }
-    }
-
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 1.75rem; }
-      .hero-card { padding: 1.25rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-      .stat-item .num { font-size: 2rem; }
-      .trust-bar-inner { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-    }
-  </style>
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Havilah Image Developments Ltd",
+    "alternateName": "Havilah",
+    "url": "https://havilah.ng",
+    "logo": "https://havilah.ng/assets/images/logo.png",
+    "image": "https://havilah.ng/assets/images/hero-bg.jpg",
+    "description": "Architect-led project management and construction company with 15+ years delivering residential, commercial and institutional projects in Nigeria.",
+    "telephone": "+2349133329547",
+    "email": "hidlimited2015@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "7, Ijaoye Street (1st floor), Near WAEC, Jibowu",
+      "addressLocality": "Yaba",
+      "addressRegion": "Lagos State",
+      "addressCountry": "NG"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "6.5186",
+      "longitude": "3.3712"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "17:30"
+    },
+    "priceRange": "$$$$"
+  }
+  </script>
 </head>
 <body>
 
-<!-- ── NAVBAR ── -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-brand">
-    <img src="/assets/images/logo.png" alt="Havilah Logo" style="height:44px;width:auto;border-radius:6px;" />
-    <span>HAVILAH<small>Image Developments Ltd</small></span>
-  </a>
-  <button class="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="investment.html">Invest</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-  </ul>
-</nav>
+<!-- Skip to content for keyboard accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-tag">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="#FFD54F"><circle cx="6" cy="6" r="6"/></svg>
-        RC 1492175 · Incorporated Nigeria
-      </div>
-      <h1>Building <span>Excellence</span>, Delivering Real Estate Value</h1>
-      <p>Havilah Image Developments Ltd is an architect-led project management firm with 15+ years of delivering residential, commercial and institutional projects across Nigeria — on time, on budget.</p>
-      <div class="hero-actions">
-        <a href="investment.html" class="btn btn-gold">View Investment Plans</a>
-        <a href="projects.html" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5);">Our Projects</a>
-      </div>
-    </div>
-    <div class="hero-card">
-      <h3>Current Investment Opportunity</h3>
-      <div class="invest-row">
-        <span class="label">Location</span>
-        <span class="value">Ijesha Rd, Surulere, Lagos</span>
-      </div>
-      <div class="invest-row">
-        <span class="label">Project Type</span>
-        <span class="value">Mixed-Use Building</span>
-      </div>
-      <div class="invest-row">
-        <span class="label">Units Available</span>
-        <span class="value">Mini Flat · Studio · Shop · Warehouse</span>
-      </div>
-      <div class="invest-row">
-        <span class="label">Lease Term</span>
-        <span class="value">16 – 20 Years</span>
-      </div>
-      <div class="invest-row">
-        <span class="label">Return on Investment</span>
-        <span class="value"><span class="roi">16–20 year lease</span></span>
-      </div>
-      <div class="invest-row">
-        <span class="label">Investment Window</span>
-        <span class="value" style="color:#FFD54F;">3 Months Only</span>
-      </div>
-      <a href="investment.html" class="btn btn-gold">Invest Now</a>
-    </div>
-  </div>
-</section>
+<!-- ── NAVIGATION BAR ── -->
+<header>
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container container-wide">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand" aria-label="Havilah Image Developments Ltd Home">
+          <img src="assets/images/logo.png" alt="Havilah Image Developments Corporate Logo" />
+          <div class="brand-text">
+            <span class="brand-title">HAVILAH</span>
+            <span class="brand-subtitle">Image Developments Ltd</span>
+          </div>
+        </a>
 
-<!-- ── TRUST BAR ── -->
-<div class="trust-bar">
-  <div class="trust-bar-inner">
-    <div class="trust-item">
-      <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      CAC Registered Company
-    </div>
-    <div class="trust-item">
-      <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-      15+ Years Experience
-    </div>
-    <div class="trust-item">
-      <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
-      Expert Multidisciplinary Team
-    </div>
-    <div class="trust-item">
-      <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-      Over 100% ROI
-    </div>
-    <div class="trust-item">
-      <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-      Lagos · Port Harcourt · Nationwide
-    </div>
-  </div>
-</div>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-menu">
+          <div class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
 
-<!-- ── STATS ── -->
-<div class="stats-section">
-  <div class="stats-grid">
-    <div class="stat-item">
-      <div class="num" data-count="15" data-suffix="+">0</div>
-      <div class="lbl">Years of Experience</div>
-    </div>
-    <div class="stat-item">
-      <div class="num" data-count="10" data-suffix="+">0</div>
-      <div class="lbl">Completed Projects</div>
-    </div>
-    <div class="stat-item">
-      <div class="num" data-count="100" data-suffix="%">0</div>
-      <div class="lbl">Client Satisfaction</div>
-    </div>
-    <div class="stat-item">
-      <div class="num" data-count="18" data-suffix="%">0</div>
-      <div class="lbl">Annual ROI for Investors</div>
-    </div>
-  </div>
-</div>
-
-<!-- ── SERVICES PREVIEW ── -->
-<section style="background: var(--gray-light);">
-  <div class="container">
-    <div data-reveal>
-      <span class="section-label">What We Do</span>
-      <h2 class="section-title">Full-Lifecycle <span>Project Management</span></h2>
-      <p class="section-subtitle">From concept to handover, we manage every phase with precision, accountability and innovation.</p>
-    </div>
-    <div class="grid-3" data-reveal>
-      <div class="service-card">
-        <div class="icon-circle">
-          <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-        </div>
-        <h3>Project Planning & Management</h3>
-        <p>PM plan, RACI, communication plan, master schedule, cost baseline and cash-flow tracking from day one.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon-circle">
-          <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
-        </div>
-        <h3>Architecture & Design</h3>
-        <p>Design coordination, permits, approvals and structural planning led by certified architects with 15+ years of experience.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon-circle">
-          <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
-        </div>
-        <h3>Construction Supervision</h3>
-        <p>Full site mobilization, HSE plan, QA/QC regime, progress meetings and defects management through to final handover.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon-circle">
-          <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <h3>Tender & Procurement</h3>
-        <p>Tender strategy, bid analysis, clarifications, negotiation and award to secure the best value for every project.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon-circle">
-          <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        </div>
-        <h3>Real Estate Investment</h3>
-        <p>Structured investment opportunities with transparent ROI projections, legal agreements and guaranteed returns.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon-circle">
-          <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        </div>
-        <h3>Interior & Landscape Design</h3>
-        <p>Wellness-centred interiors and landscape architecture that enhance user experience and property value.</p>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:2.5rem;" data-reveal>
-      <a href="services.html" class="btn btn-primary">View All Services</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── FEATURED PROJECT ── -->
-<section>
-  <div class="container">
-    <div data-reveal>
-      <span class="section-label">Current Project</span>
-      <h2 class="section-title">Mixed-Use Building — <span>Ijesha Road, Surulere</span></h2>
-      <p class="section-subtitle">A prime commercial and residential development in the heart of Lagos Mainland, offering mini flats, a studio, a shop/store and warehouses on a 16–20 year lease.</p>
-    </div>
-    <div class="grid-2" data-reveal style="align-items:start;">
-      <div>
-        <div class="highlight-box">
-          <strong>Location:</strong> Ijesha Road, Surulere, Lagos State — connecting Lagos Island/VI to the Mainland with direct access to Apapa–Oshodi Expressway.
-        </div>
-        <ul style="list-style:none;margin:1.5rem 0;display:flex;flex-direction:column;gap:0.75rem;">
-          <li style="display:flex;gap:0.75rem;align-items:flex-start;">
-            <svg width="20" height="20" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke="#2E7D32" style="flex-shrink:0;margin-top:2px;"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span><strong>Good road network</strong> — connects Mushin, Lawanson, Itire, Aguda, Cele</span>
-          </li>
-          <li style="display:flex;gap:0.75rem;align-items:flex-start;">
-            <svg width="20" height="20" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke="#2E7D32" style="flex-shrink:0;margin-top:2px;"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span><strong>Constant power &amp; water</strong> — borehole, drainage and prepaid meters</span>
-          </li>
-          <li style="display:flex;gap:0.75rem;align-items:flex-start;">
-            <svg width="20" height="20" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke="#2E7D32" style="flex-shrink:0;margin-top:2px;"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span><strong>Secured environment</strong> — perimeter fencing, interlocking compound</span>
-          </li>
-          <li style="display:flex;gap:0.75rem;align-items:flex-start;">
-            <svg width="20" height="20" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke="#2E7D32" style="flex-shrink:0;margin-top:2px;"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span><strong>Over 100% ROI at 16 years</strong> with up to 150% at 20 years</span>
+        <ul class="nav-menu" id="primary-nav-menu">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="investment.html" class="nav-link">Investments</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          
+          <li class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-gold btn-sm">Request Consultation</a>
           </li>
         </ul>
-        <a href="investment.html" class="btn btn-primary">See Investment Plans</a>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-        <div style="background:var(--green-pale);border-radius:12px;padding:1.5rem;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:var(--green-main);">16</div>
-          <div style="font-size:0.8rem;color:#555;margin-top:0.25rem;">Total Units</div>
-        </div>
-        <div style="background:#FFF8E1;border-radius:12px;padding:1.5rem;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:#F9A825;">100%+</div>
-          <div style="font-size:0.8rem;color:#555;margin-top:0.25rem;">ROI at 16 Years</div>
-        </div>
-        <div style="background:var(--green-pale);border-radius:12px;padding:1.5rem;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:var(--green-main);">4</div>
-          <div style="font-size:0.8rem;color:#555;margin-top:0.25rem;">Floors</div>
-        </div>
-        <div style="background:#FFF8E1;border-radius:12px;padding:1.5rem;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:#F9A825;">16–20</div>
-          <div style="font-size:0.8rem;color:#555;margin-top:0.25rem;">Year Lease</div>
-        </div>
-        <div style="background:var(--green-main);border-radius:12px;padding:1.5rem;text-align:center;grid-column:span 2;">
-          <div style="font-size:1.6rem;font-weight:800;color:white;">₦368M</div>
-          <div style="font-size:0.8rem;color:#c8e6c9;margin-top:0.25rem;">Total Construction Budget</div>
+
+        <div class="nav-actions">
+          <a href="contact.html" class="nav-cta">
+            <span>Get a Quote</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </nav>
+</header>
 
-<!-- ── CTA BAND ── -->
-<div class="cta-band">
-  <h2>Ready to Secure Your Real Estate Future?</h2>
-  <p>Investment windows are limited. Secure a long-lease property in a prime Lagos location.</p>
-  <div class="btn-actions">
-    <a href="investment.html" class="btn btn-gold">View Investment Plans</a>
-    <a href="contact.html" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5);">Contact Our Team</a>
-  </div>
-</div>
+<main id="main-content">
+  <!-- ── HERO SECTION ── -->
+  <section class="hero" aria-labelledby="hero-main-title">
+    <div class="hero-bg-overlay" aria-hidden="true"></div>
+    <div class="hero-blueprint-grid" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div data-reveal>
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Architect-Led Design & Construction</span>
+          </div>
+          <h1 id="hero-main-title">
+            Building Excellence, Delivering <span class="highlight-gold">Real Estate Value</span>
+          </h1>
+          <p class="hero-text" id="hero-subtext">
+            Havilah Image Developments Ltd combines architectural mastery with rigorous project management to deliver prestigious residential developments, high-yield commercial hubs, and institutional landmarks across Nigeria.
+          </p>
+          
+          <div class="hero-cta-group">
+            <a href="projects.html" class="btn btn-gold btn-lg">
+              <span>Explore Portfolio</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="investment.html" class="btn btn-outline-light btn-lg">
+              <span>Investment Plans</span>
+            </a>
+          </div>
 
-<!-- ── FOOTER ── -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <h4>Havilah Image Developments Ltd</h4>
-      <p>An architect-led project management practice delivering residential, commercial and institutional projects across Nigeria with 15+ years of proven expertise.</p>
-      <p style="margin-top:1rem;">RC 1492175 · Incorporated May 2018</p>
+          <div class="hero-stats-row">
+            <div class="hero-stat-item">
+              <div class="stat-value" data-count="15" data-suffix="+">15+</div>
+              <div class="stat-label">Years Track Record</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="stat-value" data-count="50" data-suffix="+">50+</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="stat-value" data-count="100" data-suffix="%">100%</div>
+              <div class="stat-label">On-Time Execution</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Featured Investment Spotlight Card -->
+        <div data-reveal>
+          <aside class="hero-card" aria-label="Featured Investment Opportunity">
+            <div class="hero-card-header">
+              <div>
+                <h3 style="color:var(--white);">Mixed-Use Investment</h3>
+                <p>📍 Ijesha Road, Surulere, Lagos</p>
+              </div>
+              <span class="opportunity-badge">18% ROI p.a.</span>
+            </div>
+
+            <div class="hero-investment-item">
+              <div>
+                <div class="space-name">Mini Flat (1 Bedroom)</div>
+                <div class="space-specs">12 Units Available · 16–20 Yr Lease</div>
+              </div>
+              <div class="space-roi">
+                <div class="rate">₦2.4m - ₦2.8m</div>
+                <div class="sub">Annual Rental Yield</div>
+              </div>
+            </div>
+
+            <div class="hero-investment-item">
+              <div>
+                <div class="space-name">Commercial Warehouse</div>
+                <div class="space-specs">2 Units Available · High Traffic</div>
+              </div>
+              <div class="space-roi">
+                <div class="rate">₦3.5m - ₦4.0m</div>
+                <div class="sub">Annual Rental Yield</div>
+              </div>
+            </div>
+
+            <div class="hero-investment-item">
+              <div>
+                <div class="space-name">Retail Shop / Store</div>
+                <div class="space-specs">High-Footfall Corner Unit</div>
+              </div>
+              <div class="space-roi">
+                <div class="rate">₦1.8m - ₦2.4m</div>
+                <div class="sub">Annual Rental Yield</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <a href="investment.html" class="btn btn-gold" style="width: 100%;">
+                <span>Calculate Lease & Returns</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
     </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="services.html">Our Services</a></li>
-        <li><a href="projects.html">Past Projects</a></li>
-        <li><a href="investment.html">Investment Plans</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>7, Ijaoye Street (1st floor)<br>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
-      <p style="margin-top:0.75rem;"><a href="tel:09133329547">09133329547</a></p>
-      <p><a href="mailto:hidlimited2015@gmail.com">hidlimited2015@gmail.com</a></p>
+  </section>
+
+  <!-- ── TRUST BAR ── -->
+  <div class="trust-bar" aria-label="Corporate Credentials">
+    <div class="container">
+      <div class="trust-bar-inner">
+        <div class="trust-item">
+          <div class="trust-icon-box" aria-hidden="true">🏛️</div>
+          <div class="trust-text">
+            <h4 data-bind-rc>RC 1492175</h4>
+            <p>Federal Republic of Nigeria Registered</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-box" aria-hidden="true">📐</div>
+          <div class="trust-text">
+            <h4>Architect-Led Practice</h4>
+            <p>Precision Engineering & Aesthetics</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-box" aria-hidden="true">🏗️</div>
+          <div class="trust-text">
+            <h4>Turnkey Project Delivery</h4>
+            <p>Design, Approvals, Build & Fitout</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-box" aria-hidden="true">🛡️</div>
+          <div class="trust-text">
+            <h4>Strict Quality Control</h4>
+            <p>Cost Integrity & Zero Compromises</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved.</span>
-    <span>RC 1492175 · Federal Republic of Nigeria</span>
+
+  <!-- ── FEATURED PROJECTS SECTION ── -->
+  <section style="background-color: var(--slate-50);" aria-labelledby="featured-projects-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label">Delivered Track Record</span>
+        <h2 id="featured-projects-heading" class="section-title">Featured <span>Architectural Projects</span></h2>
+        <p class="section-subtitle">
+          Explore a curated selection of our residential estates, commercial facilities, and institutional complexes designed and executed to the highest engineering standards.
+        </p>
+      </div>
+
+      <!-- Dynamic Projects Grid -->
+      <div id="home-projects-grid" class="grid-3" data-reveal>
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--slate-500);">
+          Loading featured projects...
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3.5rem;" data-reveal>
+        <a href="projects.html" class="btn btn-outline-dark btn-lg">
+          <span>View Full Portfolio & Case Studies</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5-PHASE CONSTRUCTION LIFECYCLE ── -->
+  <section style="background: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);" aria-labelledby="lifecycle-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label section-label-gold">Our Proven Methodology</span>
+        <h2 id="lifecycle-heading" class="section-title">The Turnkey <span>Project Lifecycle</span></h2>
+        <p class="section-subtitle">
+          From initial land survey and structural design to statutory permits and keys handover, we guide every build through a rigorous, disciplined framework.
+        </p>
+      </div>
+
+      <div class="lifecycle-track" data-reveal>
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">01</div>
+          <div>
+            <h4>Feasibility & Brief</h4>
+            <p>Site analysis, soil test reviews, budget modeling, and concept development.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">02</div>
+          <div>
+            <h4>Design & Engineering</h4>
+            <p>Architectural 3D renders, structural calculations, and MEP drawings.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">03</div>
+          <div>
+            <h4>Statutory Approvals</h4>
+            <p>Liaison with state planning authorities for building permits and EIA clearances.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">04</div>
+          <div>
+            <h4>Construction & Supervision</h4>
+            <p>Procurement, contractor management, material quality testing, and milestone tracking.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">05</div>
+          <div>
+            <h4>Commissioning & Handover</h4>
+            <p>As-built documentation, snagging completion, title delivery, and facility integration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERACTIVE INVESTMENT YIELD TEASER ── -->
+  <section style="background: linear-gradient(145deg, #070D18 0%, #0F172A 60%, #152438 100%); color: var(--white);" aria-labelledby="investment-teaser-heading">
+    <div class="container">
+      <div class="calculator-grid">
+        <div data-reveal>
+          <span class="section-label section-label-gold">High-Yield Real Estate</span>
+          <h2 id="investment-teaser-heading" class="section-title" style="color: var(--white);">
+            Surulere Mixed-Use <span style="color: var(--gold-400);">Investment Opportunity</span>
+          </h2>
+          <p style="color: var(--slate-300); margin-bottom: 2rem; line-height: 1.7;">
+            Position your capital in prime Surulere commercial and residential real estate. Benefit from a 16 to 20-year long lease structure with guaranteed annual cash flow, rapid capital appreciation, and full property management by Havilah.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--emerald-500); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;" aria-hidden="true">✓</div>
+              <span style="color: var(--slate-200); font-size: 0.95rem;">18% Projected Annual ROI with steady rental escalation</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--emerald-500); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;" aria-hidden="true">✓</div>
+              <span style="color: var(--slate-200); font-size: 0.95rem;">Total projected capital return over 200% over the lease span</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--emerald-500); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;" aria-hidden="true">✓</div>
+              <span style="color: var(--slate-200); font-size: 0.95rem;">Full Deed of Sublease & Developer Certificate of Ownership</span>
+            </div>
+          </div>
+
+          <a href="investment.html" class="btn btn-gold btn-lg">
+            <span>Explore Investment Tiers & Flyers</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Live Interactive Quick Calculator -->
+        <div data-reveal>
+          <div class="calculator-results" style="background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(14px); border-color: rgba(212, 175, 55, 0.3);" role="region" aria-label="Quick Yield Estimator Tool">
+            <h3 style="color: var(--white); font-size: 1.35rem; margin-bottom: 1.5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem;">
+              Quick Yield Estimator
+            </h3>
+
+            <div style="text-align: left; margin-bottom: 1.25rem;">
+              <label for="quick-space-select" style="color: var(--slate-300); font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.5rem;">Select Space Type:</label>
+              <select id="quick-space-select" class="select-styled">
+                <option value="miniflat" data-rent="2600000" data-base="34000000">Mini Flat (1 Bedroom)</option>
+                <option value="studio" data-rent="1900000" data-base="22000000">Studio Flat</option>
+                <option value="shop" data-rent="2100000" data-base="24000000">Shop / Store</option>
+                <option value="warehouse" data-rent="3750000" data-base="55000000">Commercial Warehouse</option>
+              </select>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+              <label style="color: var(--slate-300); font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.5rem;" id="lease-horizon-label">Lease Horizon:</label>
+              <div class="duration-selector" role="radiogroup" aria-labelledby="lease-horizon-label">
+                <button type="button" class="duration-btn active" data-years="16" role="radio" aria-checked="true">
+                  <div class="years">16 Yrs</div>
+                  <div class="sub">100%+ ROI</div>
+                </button>
+                <button type="button" class="duration-btn" data-years="18" role="radio" aria-checked="false">
+                  <div class="years">18 Yrs</div>
+                  <div class="sub">120%+ ROI</div>
+                </button>
+                <button type="button" class="duration-btn" data-years="20" role="radio" aria-checked="false">
+                  <div class="years">20 Yrs</div>
+                  <div class="sub">150%+ ROI</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-stat-block" aria-live="polite">
+              <div class="calc-stat-label">Estimated Annual Rental Value</div>
+              <div class="calc-stat-big" id="quick-calc-rent">₦2,600,000</div>
+              <div class="calc-stat-sub">Paid directly to leaseholder</div>
+            </div>
+
+            <div class="calc-stat-block" aria-live="polite">
+              <div class="calc-stat-label">Projected Cumulative Cashflow</div>
+              <div class="calc-stat-big" id="quick-calc-total" style="color: var(--emerald-300);">₦41,600,000</div>
+              <div class="calc-stat-sub">Based on 16-year baseline returns</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA CONSULTATION BANNER ── -->
+  <div class="cta-band-luxury" aria-labelledby="cta-banner-heading">
+    <div class="container" data-reveal>
+      <h2 id="cta-banner-heading" class="cta-band-title">Ready to Bring Your Architectural Vision to Life?</h2>
+      <p class="cta-band-subtitle">
+        Whether developing a residential estate, high-value commercial complex, or investing in prime property, partner with Nigeria's premier architect-led development firm.
+      </p>
+      <div class="cta-actions-group">
+        <a href="contact.html" class="btn btn-gold btn-lg">Schedule a Project Consultation</a>
+        <a href="tel:09133329547" class="btn btn-outline-light btn-lg">
+          <span>Call: 09133329547</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── LUXURY FOOTER ── -->
+<footer class="footer-luxury" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid-luxury">
+      <div class="footer-col">
+        <h4>Havilah Image Developments</h4>
+        <p class="footer-desc">
+          An architect-led project management and construction practice delivering residential, commercial, and institutional projects across Nigeria with 15+ years of proven expertise.
+        </p>
+        <div class="footer-rc-badge">
+          <span aria-hidden="true">🏛️</span>
+          <span>RC 1492175 · Incorporated May 2018</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Company</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="projects.html">Project Portfolio</a></li>
+          <li><a href="investment.html">Investment Plans</a></li>
+          <li><a href="contact.html">Contact & Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Banking Details</h4>
+        <div class="footer-bank-box">
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">First City Monument Bank (FCMB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-fcmb>6070789013</strong>
+            </div>
+          </div>
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">Guaranty Trust Bank (GTB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-gtb>0427250739</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Head Office</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p data-bind-address>
+            7, Ijaoye Street (1st floor)<br>
+            Near WAEC, Jibowu, Yaba<br>
+            Lagos State, Nigeria
+          </p>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:09133329547" data-bind-phone>09133329547</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:hidlimited2015@gmail.com" data-bind-email>hidlimited2015@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved. · RC 1492175 · Federal Republic of Nigeria</span>
+      <a href="admin/index.html" style="color: var(--slate-500); font-size: 0.8rem; text-decoration: none;" title="Staff Management Portal">Staff / Admin Login</a>
+    </div>
   </div>
 </footer>
 
+<script src="assets/js/data-store.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
-  fetch('_data/home.json').then((response) => response.json()).then((data) => {
-    const heroHeading = document.querySelector('.hero h1');
-    const heroText = document.querySelector('.hero p');
-    if (heroHeading && data.hero_headline) heroHeading.textContent = data.hero_headline;
-    if (heroText && data.hero_subtext) heroText.textContent = data.hero_subtext;
+  // Dynamic homepage projects loader
+  async function loadHomeProjects() {
+    if (!window.HavilahDataStore) return;
+    const data = await window.HavilahDataStore.getCollection('projects');
+    const container = document.getElementById('home-projects-grid');
+    if (!data || !data.projects || !container) return;
+
+    // Pick 3 top featured projects
+    const featured = data.projects.slice(0, 3);
+    container.innerHTML = featured.map(proj => {
+      const img = (proj.images && proj.images.length) ? proj.images[0] : 'assets/images/project-banner.jpeg';
+      const statusClass = proj.status === 'completed' ? 'status-completed' : 'status-ongoing';
+      const statusLabel = proj.status === 'completed' ? 'Completed' : 'Ongoing / Proposed';
+      const categoryLabel = (proj.category || ['Development']).join(', ');
+
+      return `
+        <article class="project-card">
+          <div class="project-media-wrapper">
+            <img src="${img}" alt="${proj.title} architectural view" loading="lazy" />
+            <div class="project-badge-top">
+              <span class="status-tag ${statusClass}">${statusLabel}</span>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <span class="project-category-tag">${categoryLabel}</span>
+            <h3 class="project-card-title">${proj.title}</h3>
+            <div class="project-meta-info">
+              <span>📍 ${proj.location || 'Nigeria'}</span>
+              <span>📅 ${proj.year || 'Recent'}</span>
+            </div>
+            <p class="project-desc">${proj.description ? (proj.description.substring(0, 130) + '...') : ''}</p>
+            <button class="btn btn-emerald btn-sm" onclick="openLightbox('${img}', '${proj.title.replace(/'/g, "\\'")}', '${proj.location || ''}')" aria-label="View photos for ${proj.title}">
+              <span>View Project Photos</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // Quick yield estimator calculation
+  function initQuickCalc() {
+    const spaceSelect = document.getElementById('quick-space-select');
+    const durationBtns = document.querySelectorAll('.duration-btn');
+    const rentEl = document.getElementById('quick-calc-rent');
+    const totalEl = document.getElementById('quick-calc-total');
+
+    let currentYears = 16;
+
+    function recalculate() {
+      const selectedOption = spaceSelect.options[spaceSelect.selectedIndex];
+      const annualRent = parseInt(selectedOption.dataset.rent, 10);
+      const totalCashflow = annualRent * currentYears;
+
+      if (rentEl) rentEl.textContent = '₦' + annualRent.toLocaleString();
+      if (totalEl) totalEl.textContent = '₦' + totalCashflow.toLocaleString();
+    }
+
+    spaceSelect?.addEventListener('change', recalculate);
+    durationBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        durationBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-checked', 'true');
+        currentYears = parseInt(btn.dataset.years, 10);
+        recalculate();
+      });
+    });
+
+    recalculate();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadHomeProjects();
+    initQuickCalc();
   });
 </script>
+
 </body>
 </html>

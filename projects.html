@@ -3,235 +3,306 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — Havilah Image Developments Ltd</title>
-  <meta name="description" content="Explore Havilah Image Developments Ltd's portfolio of completed and ongoing residential, commercial and institutional projects across Nigeria." />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Architectural Portfolio & Projects — Havilah Image Developments Ltd</title>
+  <meta name="description" content="Explore Havilah Image Developments Ltd's delivered portfolio of completed and ongoing residential, commercial, and institutional projects across Nigeria." />
+  <link rel="canonical" href="https://havilah.ng/projects.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://havilah.ng/projects.html" />
+  <meta property="og:title" content="Architectural Portfolio & Projects — Havilah Image Developments Ltd" />
+  <meta property="og:description" content="Explore our delivered portfolio of residential estates, commercial facilities, and institutional complexes across Nigeria." />
+  <meta property="og:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+  <meta property="og:site_name" content="Havilah Image Developments Ltd" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Architectural Projects — Havilah Image Developments" />
+  <meta name="twitter:description" content="Proven track record in luxury residential, commercial, and institutional developments." />
+  <meta name="twitter:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    [data-reveal] { opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease; }
-    [data-reveal].revealed { opacity:1;transform:none; }
-
-    .project-card {
-      background: white;
-      border-radius: 14px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 40px rgba(0,0,0,0.13);
-    }
-
-    .project-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      display: block;
-      background: linear-gradient(135deg, var(--green-pale), var(--green-main));
-    }
-
-    .project-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.35rem;
-      padding: 0.35rem;
-      background: var(--green-pale);
-    }
-
-    .project-gallery img {
-      width: 100%;
-      height: 180px;
-      object-fit: contain;
-      display: block;
-      background: white;
-    }
-
-    .project-gallery.single { grid-template-columns: 1fr; }
-    .project-gallery.single img { height: auto; max-height: 300px; }
-    .project-gallery img:first-child { grid-column: span 2; }
-    .project-gallery.single img:first-child { grid-column: auto; }
-    .project-card.span-2 { grid-column: span 2; }
-
-    .project-img-placeholder {
-      width: 100%;
-      height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-    }
-
-    .project-body { padding: 1.5rem; }
-
-    .project-body .status {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.2rem 0.65rem;
-      border-radius: 50px;
-      margin-bottom: 0.75rem;
-    }
-
-    .status-completed { background: var(--green-pale); color: var(--green-dark); }
-    .status-ongoing { background: #FFF8E1; color: #F57F17; }
-
-    .project-body h3 { font-size: 0.98rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
-    .project-body .meta { font-size: 0.8rem; color: #888; margin-bottom: 0.6rem; }
-    .project-body p { font-size: 0.85rem; color: var(--gray-text); line-height: 1.6; }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-    }
-
-    .filter-btn {
-      padding: 0.45rem 1.1rem;
-      border-radius: 50px;
-      border: 2px solid var(--green-main);
-      background: white;
-      color: var(--green-main);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--green-main);
-      color: white;
-    }
-    @media (max-width: 768px) {
-      .project-body { padding: 1.25rem; }
-      .filter-bar { gap: 0.5rem; }
-      .filter-btn { padding: 0.4rem 0.85rem; font-size: 0.8rem; }
-    }
-
-    @media (max-width: 480px) {
-      .project-img-placeholder { height: 160px; }
-      .project-card.span-2 { grid-column: auto; }
-      .project-gallery img { height: 140px; }
-    }
-  </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-brand">
-    <img src="/assets/images/logo.png" alt="Havilah Logo" style="height:44px;width:auto;border-radius:6px;" />
-    <span>HAVILAH<small>Image Developments Ltd</small></span>
-  </a>
-  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="investment.html">Invest</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-  </ul>
-</nav>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<div class="page-header">
-  <h1>Our Projects</h1>
-  <p>A track record of excellence across residential, commercial and institutional developments.</p>
-</div>
+<!-- ── NAVBAR ── -->
+<header>
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container container-wide">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand" aria-label="Havilah Image Developments Ltd Home">
+          <img src="assets/images/logo.png" alt="Havilah Image Developments Corporate Logo" />
+          <div class="brand-text">
+            <span class="brand-title">HAVILAH</span>
+            <span class="brand-subtitle">Image Developments Ltd</span>
+          </div>
+        </a>
 
-<!-- PROJECTS -->
-<section>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-menu">
+          <div class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
+
+        <ul class="nav-menu" id="primary-nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link active" aria-current="page">Projects</a></li>
+          <li><a href="investment.html" class="nav-link">Investments</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          
+          <li class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-gold btn-sm">Request Consultation</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="contact.html" class="nav-cta">
+            <span>Get a Quote</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <!-- ── PAGE BANNER ── -->
+  <section class="page-banner" aria-labelledby="page-banner-title">
+    <div class="page-banner-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-banner-content" data-reveal>
+        <span class="section-label section-label-gold">Track Record of Excellence</span>
+        <h1 id="page-banner-title">Our Architectural Portfolio</h1>
+        <p>
+          Over 15 years delivering bespoke residences, commercial centers, corporate offices, and institutional structures across Lagos, Port Harcourt, and Nigeria.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO SECTION ── -->
+  <section aria-labelledby="portfolio-section-title">
+    <div class="container">
+      <h2 id="portfolio-section-title" class="sr-only">Project Catalog</h2>
+      <!-- Filter Bar -->
+      <div class="filter-container" data-reveal role="group" aria-label="Filter projects by category">
+        <button class="filter-pill active" data-filter="all" aria-pressed="true">All Projects</button>
+        <button class="filter-pill" data-filter="completed" aria-pressed="false">Completed</button>
+        <button class="filter-pill" data-filter="ongoing" aria-pressed="false">Ongoing & Proposed</button>
+        <button class="filter-pill" data-filter="residential" aria-pressed="false">Residential</button>
+        <button class="filter-pill" data-filter="commercial" aria-pressed="false">Commercial</button>
+        <button class="filter-pill" data-filter="institutional" aria-pressed="false">Institutional</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="portfolio-grid" class="grid-3" data-reveal aria-live="polite">
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--slate-500);">
+          Loading project portfolio...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <div class="cta-band-luxury" aria-labelledby="cta-projects-heading">
+    <div class="container" data-reveal>
+      <h2 id="cta-projects-heading" class="cta-band-title">Planning a Construction or Development Project?</h2>
+      <p class="cta-band-subtitle">
+        Let our experienced architects, structural engineers, and project managers oversee your build from concept through keys handover.
+      </p>
+      <div class="cta-actions-group">
+        <a href="contact.html" class="btn btn-gold btn-lg">Discuss Your Project</a>
+        <a href="investment.html" class="btn btn-outline-light btn-lg">Explore Investment Leases</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer-luxury" role="contentinfo">
   <div class="container">
-    <div data-reveal style="margin-bottom:1.5rem;">
-      <span class="section-label">Portfolio</span>
-      <h2 class="section-title">15+ Years of <span>Delivered Excellence</span></h2>
-      <p class="section-subtitle">From single residences to multi-unit estates, commercial complexes and institutional buildings — here is what we've built.</p>
+    <div class="footer-grid-luxury">
+      <div class="footer-col">
+        <h4>Havilah Image Developments</h4>
+        <p class="footer-desc">
+          An architect-led project management and construction practice delivering residential, commercial, and institutional projects across Nigeria with 15+ years of proven expertise.
+        </p>
+        <div class="footer-rc-badge">
+          <span aria-hidden="true">🏛️</span>
+          <span>RC 1492175 · Incorporated May 2018</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Company</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="projects.html">Project Portfolio</a></li>
+          <li><a href="investment.html">Investment Plans</a></li>
+          <li><a href="contact.html">Contact & Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Banking Details</h4>
+        <div class="footer-bank-box">
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">First City Monument Bank (FCMB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-fcmb>6070789013</strong>
+            </div>
+          </div>
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">Guaranty Trust Bank (GTB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-gtb>0427250739</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Head Office</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p data-bind-address>
+            7, Ijaoye Street (1st floor)<br>
+            Near WAEC, Jibowu, Yaba<br>
+            Lagos State, Nigeria
+          </p>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:09133329547" data-bind-phone>09133329547</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:hidlimited2015@gmail.com" data-bind-email>hidlimited2015@gmail.com</a>
+        </div>
+      </div>
     </div>
 
-    <div class="filter-bar" data-reveal>
-      <button class="filter-btn active" data-filter="all">All Projects</button>
-      <button class="filter-btn" data-filter="completed">Completed</button>
-      <button class="filter-btn" data-filter="ongoing">Ongoing</button>
-      <button class="filter-btn" data-filter="residential">Residential</button>
-      <button class="filter-btn" data-filter="commercial">Commercial</button>
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved. · RC 1492175 · Federal Republic of Nigeria</span>
+      <a href="admin/index.html" style="color: var(--slate-500); font-size: 0.8rem; text-decoration: none;" title="Staff Management Portal">Staff / Admin Login</a>
     </div>
-
-    <div id="portfolio-content" class="grid-3" data-reveal>
-      <p class="flyer-empty">Loading project portfolio...</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta-band">
-  <h2>Have a Project in Mind?</h2>
-  <p>Whether it's a home, commercial complex or investment development — our team is ready to deliver.</p>
-  <div class="btn-actions">
-    <a href="contact.html" class="btn btn-gold">Discuss Your Project</a>
-    <a href="investment.html" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5);">Investment Plans</a>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <h4>Havilah Image Developments Ltd</h4>
-      <p>An architect-led project management practice delivering residential, commercial and institutional projects across Nigeria with 15+ years of proven expertise.</p>
-      <p style="margin-top:1rem;">RC 1492175 · Incorporated May 2018</p>
-    </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="services.html">Our Services</a></li>
-        <li><a href="projects.html">Past Projects</a></li>
-        <li><a href="investment.html">Investment Plans</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>7, Ijaoye Street (1st floor)<br>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
-      <p style="margin-top:0.75rem;"><a href="tel:09133329547">09133329547</a></p>
-      <p><a href="mailto:hidlimited2015@gmail.com">hidlimited2015@gmail.com</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved.</span>
-    <span>RC 1492175 · Federal Republic of Nigeria</span>
   </div>
 </footer>
 
+<script src="assets/js/data-store.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
-  const projectEscape = (value) => String(value || '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
-  const renderProject = (project) => {
-    const images = (project.images || []).filter(Boolean);
-    const galleryClass = images.length === 1 ? 'project-gallery single' : 'project-gallery';
-    const gallery = `<div class="${galleryClass}">${images.map((image, index) => `<img src="/${projectEscape(image)}" alt="${projectEscape(project.title)}${index ? ' project view' : ''}" />`).join('')}</div>`;
-    return `<div class="project-card${images.length === 1 && project.title.includes('Proposed') || project.title.includes('Interior') ? ' span-2' : ''}" data-category="${projectEscape([project.status, ...(project.category || [])].join(' '))}">${gallery}<div class="project-body"><span class="status status-${project.status === 'completed' ? 'completed' : 'ongoing'}">${project.status === 'completed' ? 'Completed' : 'Ongoing / Proposed'}</span><h3>${projectEscape(project.title)}</h3><div class="meta">${projectEscape(project.location)} · ${projectEscape(project.year)}</div><p>${projectEscape(project.description)}</p></div></div>`;
-  };
-  fetch('_data/projects.json').then((response) => response.json()).then((data) => {
-    document.getElementById('portfolio-content').innerHTML = (data.projects || []).map(renderProject).join('');
-    document.querySelectorAll('.filter-btn').forEach((button) => button.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach((item) => item.classList.remove('active'));
-      button.classList.add('active');
-      const filter = button.dataset.filter;
-      document.querySelectorAll('.project-card').forEach((card) => { card.style.display = filter === 'all' || card.dataset.category.includes(filter) ? 'block' : 'none'; });
-    }));
-  });
+  let allProjects = [];
+
+  const escapeHtml = (str) => String(str || '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+
+  async function loadPortfolio() {
+    if (!window.HavilahDataStore) return;
+    const data = await window.HavilahDataStore.getCollection('projects');
+    const container = document.getElementById('portfolio-grid');
+    if (!data || !data.projects || !container) return;
+
+    allProjects = data.projects;
+    renderProjects(allProjects);
+    initFilterControls();
+  }
+
+  function renderProjects(projects) {
+    const container = document.getElementById('portfolio-grid');
+    if (!projects.length) {
+      container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:3rem; color:var(--slate-500);">No projects found matching this category.</div>`;
+      return;
+    }
+
+    container.innerHTML = projects.map((proj, idx) => {
+      const images = (proj.images || []).filter(Boolean);
+      const mainImg = images.length ? images[0] : 'assets/images/project-banner.jpeg';
+      const statusClass = proj.status === 'completed' ? 'status-completed' : 'status-ongoing';
+      const statusLabel = proj.status === 'completed' ? 'Completed' : 'Ongoing / Proposed';
+      const categories = proj.category || ['General'];
+      const categoriesStr = categories.join(', ');
+      const filterCategories = [proj.status, ...categories].map(c => c.toLowerCase()).join(' ');
+
+      // Sub-thumbnails if multiple images exist
+      const thumbHtml = images.length > 1 ? `
+        <div class="project-gallery-thumbnails" role="group" aria-label="Project thumbnail gallery">
+          ${images.slice(0, 3).map((img, i) => `
+            <img src="${img}" alt="${escapeHtml(proj.title)} photo ${i+1}" onclick="event.stopPropagation(); openLightbox('${img}', '${escapeHtml(proj.title)}', 'Photo ${i+1}')" />
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <article class="project-card" data-tags="${filterCategories}">
+          <div class="project-media-wrapper" onclick="openLightbox('${mainImg}', '${escapeHtml(proj.title)}', '${escapeHtml(proj.location || '')}')" style="cursor: pointer;">
+            <img src="${mainImg}" alt="${escapeHtml(proj.title)} exterior view" loading="lazy" />
+            <div class="project-badge-top">
+              <span class="status-tag ${statusClass}">${statusLabel}</span>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <span class="project-category-tag">${escapeHtml(categoriesStr)}</span>
+            <h3 class="project-card-title">${escapeHtml(proj.title)}</h3>
+            <div class="project-meta-info">
+              <span>📍 ${escapeHtml(proj.location || 'Nigeria')}</span>
+              <span>📅 ${escapeHtml(proj.year || 'Delivered')}</span>
+            </div>
+            <p class="project-desc">${escapeHtml(proj.description || '')}</p>
+            ${thumbHtml}
+            <button class="btn btn-emerald btn-sm" onclick="openLightbox('${mainImg}', '${escapeHtml(proj.title)}', '${escapeHtml(proj.location || '')}')" aria-label="Enlarge gallery for ${escapeHtml(proj.title)}">
+              <span>Enlarge Gallery</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function initFilterControls() {
+    const pills = document.querySelectorAll('.filter-pill');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        pill.classList.add('active');
+        pill.setAttribute('aria-pressed', 'true');
+        const filter = pill.dataset.filter.toLowerCase();
+
+        if (filter === 'all') {
+          renderProjects(allProjects);
+        } else {
+          const filtered = allProjects.filter(p => {
+            const tags = [p.status, ...(p.category || [])].map(t => (t || '').toLowerCase());
+            return tags.some(t => t.includes(filter));
+          });
+          renderProjects(filtered);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', loadPortfolio);
 </script>
+
 </body>
 </html>

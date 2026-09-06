@@ -47,7 +47,7 @@
   "spaces": [
     {
       "name": "Mini Flat (1 Bedroom)",
-      "image": "assets/images/miniflat.jpeg",
+      "image": "assets/images/investment-mini-flat.jpeg",
       "units": 12,
       "rent": "₦2.4m – ₦2.8m",
       "prices": ["₦28m / ₦31m / ₦34m", "₦35m / ₦38m / ₦40m", "₦42m / ₦45m / ₦48m"],
@@ -55,7 +55,7 @@
     },
     {
       "name": "Studio Flat",
-      "image": "assets/images/studio.jpeg",
+      "image": "assets/images/investment-studio-flat.jpeg",
       "units": 1,
       "rent": "₦1.7m – ₦2.1m",
       "prices": ["₦16m / ₦19m / ₦22m", "₦22m / ₦25m / ₦27m", "₦28m / ₦31m / ₦34m"],
@@ -63,7 +63,7 @@
     },
     {
       "name": "Shop / Store",
-      "image": "assets/images/shop-store.jpeg",
+      "image": "assets/images/investment-shop-store.jpeg",
       "units": 1,
       "rent": "₦1.8m – ₦2.4m",
       "prices": ["₦18m / ₦21m / ₦24m", "₦25m / ₦27.5m / ₦30m", "₦30.5m / ₦33m / ₦35.5m"],
@@ -71,7 +71,7 @@
     },
     {
       "name": "Warehouse",
-      "image": "assets/images/warehouse.jpeg",
+      "image": "assets/images/investment-warehouse.jpeg",
       "units": 2,
       "rent": "₦3.5m – ₦4m",
       "prices": ["₦49m / ₦52m / ₦55m", "₦56m / ₦59m / ₦62m", "₦63m / ₦65m / ₦68m"],

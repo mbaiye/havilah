@@ -3,332 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us — Havilah Image Developments Ltd</title>
-  <meta name="description" content="Get in touch with Havilah Image Developments Ltd — investment inquiries, project consultations and general contact." />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Contact & Project Consultation — Havilah Image Developments Ltd</title>
+  <meta name="description" content="Request a consultation, discuss your building project, or inquire about mixed-use investment units with Havilah Image Developments Ltd." />
+  <link rel="canonical" href="https://havilah.ng/contact.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://havilah.ng/contact.html" />
+  <meta property="og:title" content="Contact & Consultation — Havilah Image Developments" />
+  <meta property="og:description" content="Schedule a project consultation or inquire about prime commercial and residential investments in Lagos." />
+  <meta property="og:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+  <meta property="og:site_name" content="Havilah Image Developments Ltd" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Havilah Image Developments" />
+  <meta name="twitter:description" content="Get a construction quote or schedule an architectural consultation." />
+  <meta name="twitter:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    [data-reveal] { opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease; }
-    [data-reveal].revealed { opacity:1;transform:none; }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .contact-info-card {
-      background: white;
-      border-radius: 14px;
-      padding: 2rem;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-    }
-
-    .contact-item {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid #f0f0f0;
-    }
-
-    .contact-item:last-child { margin-bottom: 0; padding-bottom: 0; border: none; }
-
-    .contact-icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: var(--green-pale);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .contact-icon svg { width: 22px; height: 22px; stroke: var(--green-main); }
-
-    .contact-item h4 { font-size: 0.85rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
-    .contact-item p, .contact-item a { font-size: 0.95rem; color: var(--dark); font-weight: 500; text-decoration: none; }
-    .contact-item a:hover { color: var(--green-main); }
-
-    .form-card {
-      background: white;
-      border-radius: 14px;
-      padding: 2.5rem;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-    }
-
-    .form-card h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.4rem; }
-    .form-card p { font-size: 0.88rem; color: #777; margin-bottom: 1.75rem; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-    .success-box {
-      display: none;
-      background: var(--green-pale);
-      border: 1.5px solid var(--green-main);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--green-dark);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .map-placeholder {
-      background: linear-gradient(135deg, var(--green-pale), #c8e6c9);
-      border-radius: 14px;
-      height: 280px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      color: var(--green-dark);
-    }
-
-    .map-placeholder svg { width: 48px; height: 48px; stroke: var(--green-main); margin-bottom: 1rem; }
-    .map-placeholder h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
-    .map-placeholder p { font-size: 0.85rem; color: #555; }
-
-    @media (max-width: 768px) {
-      .contact-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .contact-info-card { padding: 1.25rem; }
-      .form-card { padding: 1.25rem; }
-      .map-placeholder { padding: 1.25rem; }
-    }
-
-    @media (max-width: 480px) {
-      .contact-info-card { padding: 1rem; }
-      .form-card { padding: 1rem; }
-      .contact-item { gap: 0.75rem; }
-    }
-  </style>
 </head>
 <body>
 
-<!-- Hidden form for Netlify form detection at deploy time -->
-<form name="havilah-contact" netlify netlify-honeypot="bot-field" hidden>
-  <input type="text" name="first-name" />
-  <input type="text" name="last-name" />
-  <input type="email" name="email" />
-  <input type="tel" name="phone" />
-  <select name="subject"></select>
-  <select name="investment-tier"></select>
-  <textarea name="message"></textarea>
-  <input name="bot-field" />
-</form>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-brand">
-    <img src="/assets/images/logo.png" alt="Havilah Logo" style="height:44px;width:auto;border-radius:6px;" />
-    <span>HAVILAH<small>Image Developments Ltd</small></span>
-  </a>
-  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="investment.html">Invest</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-  </ul>
-</nav>
+<!-- ── NAVBAR ── -->
+<header>
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container container-wide">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand" aria-label="Havilah Image Developments Ltd Home">
+          <img src="assets/images/logo.png" alt="Havilah Image Developments Corporate Logo" />
+          <div class="brand-text">
+            <span class="brand-title">HAVILAH</span>
+            <span class="brand-subtitle">Image Developments Ltd</span>
+          </div>
+        </a>
 
-<div class="page-header">
-  <h1>Contact Us</h1>
-  <p>Ready to invest or discuss a project? We'd love to hear from you.</p>
-</div>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-menu">
+          <div class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
 
-<!-- CONTACT SECTION -->
-<section>
-  <div class="container">
-    <div class="contact-grid" data-reveal>
+        <ul class="nav-menu" id="primary-nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="investment.html" class="nav-link">Investments</a></li>
+          <li><a href="contact.html" class="nav-link active" aria-current="page">Contact</a></li>
+          
+          <li class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-gold btn-sm">Request Consultation</a>
+          </li>
+        </ul>
 
-      <!-- LEFT: Info -->
-      <div>
-        <div class="contact-info-card" style="margin-bottom:1.5rem;">
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <div class="nav-actions">
+          <a href="contact.html" class="nav-cta">
+            <span>Get a Quote</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <!-- ── PAGE BANNER ── -->
+  <section class="page-banner" aria-labelledby="contact-banner-title">
+    <div class="page-banner-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-banner-content" data-reveal>
+        <span class="section-label section-label-gold">Let's Build Together</span>
+        <h1 id="contact-banner-title">Contact & Project Consultation</h1>
+        <p>
+          Schedule a discovery session with our lead architects, request a detailed quote, or inquire about our Surulere mixed-use investment units.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT & CONSULTATION GRID ── -->
+  <section style="background-color: var(--slate-50);" aria-labelledby="contact-section-title">
+    <div class="container">
+      <h2 id="contact-section-title" class="sr-only">Contact Details & Proposal Form</h2>
+      <div class="grid-2" style="grid-template-columns: 1fr 1.35fr; gap: 3.5rem; align-items: start;">
+        
+        <!-- Contact Info Cards -->
+        <div data-reveal>
+          <div class="project-card" style="padding: 2.5rem; margin-bottom: 2rem;">
+            <span class="section-label">Headquarters</span>
+            <h3 style="font-size: 1.4rem; color: var(--slate-900); margin-bottom: 1.5rem;">Lagos Office</h3>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+              <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;" aria-hidden="true">
+                📍
+              </div>
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase;">Office Location</div>
+                <p style="font-size: 0.95rem; color: var(--slate-800); margin-top: 2px;" data-bind-address>
+                  7, Ijaoye Street (1st floor)<br>
+                  Near WAEC, Jibowu, Yaba<br>
+                  Lagos State, Nigeria
+                </p>
+              </div>
             </div>
-            <div>
-              <h4>Office Address</h4>
-              <p>7, Ijaoye Street (1st floor)<br>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+              <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;" aria-hidden="true">
+                📞
+              </div>
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase;">Direct Line / WhatsApp</div>
+                <a href="tel:09133329547" style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900);" data-bind-phone>09133329547</a>
+                <div style="margin-top: 0.35rem;">
+                  <a href="https://wa.me/2349133329547?text=Hello%20Havilah%20Image%20Developments,%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-emerald btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;" aria-label="Chat with Havilah on WhatsApp">
+                    <span>💬 Chat on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <div style="width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;" aria-hidden="true">
+                ✉️
+              </div>
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase;">Email Correspondence</div>
+                <a href="mailto:hidlimited2015@gmail.com" style="font-size: 0.95rem; font-weight: 600; color: var(--slate-800);" data-bind-email>hidlimited2015@gmail.com</a>
+              </div>
             </div>
           </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+
+          <!-- Corporate Verification & Consultation Hours -->
+          <div class="project-card" style="padding: 2rem; background: var(--slate-900); color: var(--white); border-color: rgba(255,255,255,0.1);">
+            <div class="badge-tag badge-gold" style="margin-bottom: 0.75rem;">Corporate Credentials</div>
+            <h4 style="font-size: 1.15rem; color: var(--white); margin-bottom: 0.75rem;">Havilah Image Developments Ltd</h4>
+            <p style="font-size: 0.85rem; color: var(--slate-300); margin-bottom: 1.25rem; line-height: 1.5;">
+              Registered General Contractor &amp; Architectural Project Management Practice with the Corporate Affairs Commission (CAC).
+            </p>
+
+            <div style="background: rgba(255,255,255,0.06); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">
+              <div style="font-size: 0.78rem; color: var(--slate-400); text-transform: uppercase;">Registration Number</div>
+              <div style="font-size: 1.05rem; font-weight: 700; color: var(--gold-300); font-family: monospace;">RC 1492175 · Inc. May 2018</div>
             </div>
-            <div>
-              <h4>Phone</h4>
-              <a href="tel:09133329547">09133329547</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
-            <div>
-              <h4>Email</h4>
-              <a href="mailto:hidlimited2015@gmail.com">hidlimited2015@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-            <div>
-              <h4>Company Registration</h4>
-              <p>RC 1492175<br>Incorporated May 7, 2018<br>CAC — Federal Republic of Nigeria</p>
+
+            <div style="background: rgba(255,255,255,0.06); padding: 1rem; border-radius: var(--radius-sm);">
+              <div style="font-size: 0.78rem; color: var(--slate-400); text-transform: uppercase;">Office Consultation Hours</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--white);">Monday – Friday: 8:00 AM – 5:00 PM</div>
+              <div style="font-size: 0.78rem; color: var(--slate-400); margin-top: 0.25rem;">Saturday: By Appointment Only</div>
             </div>
           </div>
         </div>
 
-        <!-- Map placeholder -->
-        <div class="map-placeholder">
-          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-          <h3>7, Ijaoye Street (1st floor)</h3>
-          <p>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
+        <!-- Interactive Consultation Builder Form -->
+        <div data-reveal>
+          <div class="form-card-luxury">
+            <span class="section-label section-label-gold" style="margin-bottom: 0.75rem;">Direct Dispatch</span>
+            <h2 style="font-size: 1.85rem; color: var(--slate-900); margin-bottom: 0.5rem;">
+              Request a <span style="color: var(--emerald-600);">Project Proposal</span>
+            </h2>
+            <p style="color: var(--slate-500); font-size: 0.95rem; margin-bottom: 2rem;">
+              Tell us about your project or investment inquiry. Our engineering directors will review and respond within 24 business hours.
+            </p>
+
+            <div id="form-success" role="alert" style="display: none; background: var(--emerald-50); border: 1.5px solid var(--emerald-500); color: var(--emerald-900); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-weight: 600;">
+              ✓ Thank you! Your consultation inquiry has been received. Our project team will be in touch shortly.
+            </div>
+
+            <form name="project-consultation" method="POST" action="contact.html?success=1" data-netlify="true" data-track-lead>
+              <input type="hidden" name="form-name" value="project-consultation" />
+
+              <div class="form-grid-2">
+                <div class="form-group-field">
+                  <label for="contact-name" class="form-label-field">Your Name / Company *</label>
+                  <input type="text" id="contact-name" name="name" class="form-control-input" placeholder="e.g. Arc. Oladipo & Partners" required />
+                </div>
+                <div class="form-group-field">
+                  <label for="contact-phone" class="form-label-field">Phone Number *</label>
+                  <input type="tel" id="contact-phone" name="phone" class="form-control-input" placeholder="e.g. 0803 123 4567" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group-field">
+                  <label for="contact-email" class="form-label-field">Email Address *</label>
+                  <input type="email" id="contact-email" name="email" class="form-control-input" placeholder="e.g. client@domain.com" required />
+                </div>
+                <div class="form-group-field">
+                  <label for="contact-service" class="form-label-field">Service of Interest</label>
+                  <select id="contact-service" name="service" class="form-control-select">
+                    <option value="Turnkey Construction">Turnkey Construction & Civil Works</option>
+                    <option value="Architectural Design">Architectural & Engineering Design</option>
+                    <option value="Mixed-Use Investment">Surulere Mixed-Use Investment Lease</option>
+                    <option value="Project Management">Project Management & BOQ Supervision</option>
+                    <option value="Feasibility Study">Feasibility & Development Advisory</option>
+                    <option value="Renovation">Facility Renovation & Retrofitting</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group-field">
+                  <label for="contact-budget" class="form-label-field">Estimated Budget Range</label>
+                  <select id="contact-budget" name="budget" class="form-control-select">
+                    <option value="Under ₦25M">Under ₦25 Million</option>
+                    <option value="₦25M - ₦50M">₦25 Million – ₦50 Million</option>
+                    <option value="₦50M - ₦150M">₦50 Million – ₦150 Million</option>
+                    <option value="₦150M+">₦150 Million+</option>
+                    <option value="Undetermined">To Be Determined via Feasibility</option>
+                  </select>
+                </div>
+                <div class="form-group-field">
+                  <label for="contact-location" class="form-label-field">Project Location / Site</label>
+                  <input type="text" id="contact-location" name="location" class="form-control-input" placeholder="e.g. Lekki Phase 1, Lagos" />
+                </div>
+              </div>
+
+              <div class="form-group-field">
+                <label for="contact-message" class="form-label-field">Project Brief / Scope Details *</label>
+                <textarea id="contact-message" name="message" class="form-control-textarea" placeholder="Briefly describe your site, land size, desired building typology, or investment timeline..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">
+                <span>Submit Project Proposal Request</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer-luxury" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid-luxury">
+      <div class="footer-col">
+        <h4>Havilah Image Developments</h4>
+        <p class="footer-desc">
+          An architect-led project management and construction practice delivering residential, commercial, and institutional projects across Nigeria with 15+ years of proven expertise.
+        </p>
+        <div class="footer-rc-badge">
+          <span aria-hidden="true">🏛️</span>
+          <span>RC 1492175 · Incorporated May 2018</span>
         </div>
       </div>
 
-      <!-- RIGHT: Form -->
-      <div class="form-card">
-        <h2>Send Us a Message</h2>
-        <p>Fill out the form below and our team will get back to you within 24 hours. For investment inquiries, please select "Investment Inquiry" as your subject.</p>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Company</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="projects.html">Project Portfolio</a></li>
+          <li><a href="investment.html">Investment Plans</a></li>
+          <li><a href="contact.html">Contact & Consultation</a></li>
+        </ul>
+      </div>
 
-        <div id="form-success" class="success-box">
-          Your message has been sent successfully! Our team will be in touch within 24 hours.
+      <div class="footer-col">
+        <h4>Banking Details</h4>
+        <div class="footer-bank-box">
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">First City Monument Bank (FCMB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-fcmb>6070789013</strong>
+            </div>
+          </div>
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">Guaranty Trust Bank (GTB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-gtb>0427250739</strong>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Netlify Form -->
-        <form name="havilah-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact.html?success=1">
-          <input type="hidden" name="form-name" value="havilah-contact" />
-          <p style="display:none;"><input name="bot-field" /></p>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="first-name">First Name *</label>
-              <input type="text" id="first-name" name="first-name" required placeholder="Olumide" />
-            </div>
-            <div class="form-group">
-              <label for="last-name">Last Name *</label>
-              <input type="text" id="last-name" name="last-name" required placeholder="Adeyemi" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" name="email" required placeholder="you@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone Number *</label>
-              <input type="tel" id="phone" name="phone" required placeholder="08012345678" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="subject">Subject *</label>
-            <select id="subject" name="subject" required>
-              <option value="">— Select a subject —</option>
-              <option value="Investment Inquiry">Investment Inquiry (Mixed-Use Building)</option>
-              <option value="Project Consultation">Project Consultation</option>
-              <option value="Partnership">Partnership / Collaboration</option>
-              <option value="General Inquiry">General Inquiry</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="investment-tier">Investment Tier (if applicable)</label>
-            <select id="investment-tier" name="investment-tier">
-              <option value="">— Select a tier —</option>
-              <option value="Mini Flat — 12 Units">Mini Flat (1 Bedroom) — 12 units available</option>
-              <option value="Studio Flat — 1 Unit">Studio Flat — 1 unit available</option>
-              <option value="Shop / Store — 1 Unit">Shop / Store — 1 unit available</option>
-              <option value="Warehouse — 2 Units">Warehouse — 2 units available</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Message *</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project or investment interest..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width:100%;font-size:1rem;">
-            Send Message
-          </button>
-
-          <p style="font-size:0.78rem;color:#999;margin-top:1rem;text-align:center;">
-            By submitting this form, your message will be sent securely to our team at hidlimited2015@gmail.com
+      <div class="footer-col">
+        <h4>Head Office</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p data-bind-address>
+            7, Ijaoye Street (1st floor)<br>
+            Near WAEC, Jibowu, Yaba<br>
+            Lagos State, Nigeria
           </p>
-        </form>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:09133329547" data-bind-phone>09133329547</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:hidlimited2015@gmail.com" data-bind-email>hidlimited2015@gmail.com</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- QUICK CONTACT BAND -->
-<section style="background:var(--green-pale);padding:3rem 1rem;">
-  <div class="container">
-    <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;align-items:center;text-align:center;">
-      <div>
-        <div style="font-size:0.8rem;font-weight:700;color:var(--green-dark);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem;">Call Us Directly</div>
-        <a href="tel:09133329547" style="font-size:1.3rem;font-weight:800;color:var(--green-main);text-decoration:none;">09133329547</a>
-      </div>
-      <div class="divider-line" style="width:1px;height:50px;background:#ccc;"></div>
-      <div>
-        <div style="font-size:0.8rem;font-weight:700;color:var(--green-dark);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem;">Email Us</div>
-        <a href="mailto:hidlimited2015@gmail.com" style="font-size:0.95rem;font-weight:700;color:var(--green-main);text-decoration:none;word-break:break-all;">hidlimited2015@gmail.com</a>
-      </div>
-      <div class="divider-line" style="width:1px;height:50px;background:#ccc;"></div>
-      <div>
-        <div style="font-size:0.8rem;font-weight:700;color:var(--green-dark);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.35rem;">Investment Window</div>
-        <span style="font-size:1rem;font-weight:800;color:#E65100;">Open for 3 Months Only</span>
-      </div>
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved. · RC 1492175 · Federal Republic of Nigeria</span>
+      <a href="admin/index.html" style="color: var(--slate-500); font-size: 0.8rem; text-decoration: none;" title="Staff Management Portal">Staff / Admin Login</a>
     </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <h4>Havilah Image Developments Ltd</h4>
-      <p>An architect-led project management practice delivering residential, commercial and institutional projects across Nigeria with 15+ years of proven expertise.</p>
-      <p style="margin-top:1rem;">RC 1492175 · Incorporated May 2018</p>
-    </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="services.html">Our Services</a></li>
-        <li><a href="projects.html">Past Projects</a></li>
-        <li><a href="investment.html">Investment Plans</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>7, Ijaoye Street (1st floor)<br>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
-      <p style="margin-top:0.75rem;"><a href="tel:09133329547">09133329547</a></p>
-      <p><a href="mailto:hidlimited2015@gmail.com">hidlimited2015@gmail.com</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved.</span>
-    <span>RC 1492175 · Federal Republic of Nigeria</span>
   </div>
 </footer>
 
+<script src="assets/js/data-store.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </body>
 </html>

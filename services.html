@@ -3,350 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services — Havilah Image Developments Ltd</title>
-  <meta name="description" content="Full-lifecycle project management services from Havilah Image Developments Ltd — architecture, construction supervision, procurement, and more." />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Architectural & Construction Services — Havilah Image Developments Ltd</title>
+  <meta name="description" content="End-to-end architectural, engineering, project management, and construction services across Nigeria with Havilah Image Developments Ltd." />
+  <link rel="canonical" href="https://havilah.ng/services.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://havilah.ng/services.html" />
+  <meta property="og:title" content="Architectural & Construction Services — Havilah Image Developments" />
+  <meta property="og:description" content="Turnkey project delivery: Architectural Design, Civil Construction, Structural Engineering, and Project Management." />
+  <meta property="og:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+  <meta property="og:site_name" content="Havilah Image Developments Ltd" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Design & Build Services — Havilah" />
+  <meta name="twitter:description" content="End-to-end architectural design and construction management in Nigeria." />
+  <meta name="twitter:image" content="https://havilah.ng/assets/images/hero-bg.jpg" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    [data-reveal] { opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease; }
-    [data-reveal].revealed { opacity:1;transform:none; }
-
-    .lifecycle-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      position: relative;
-    }
-
-    .lifecycle-steps::before {
-      content: '';
-      position: absolute;
-      left: 27px;
-      top: 0; bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--green-main), var(--green-light));
-    }
-
-    .lifecycle-step {
-      display: flex;
-      gap: 1.5rem;
-      padding: 1.5rem 0;
-      position: relative;
-    }
-
-    .step-num {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--green-main);
-      color: white;
-      font-weight: 800;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      z-index: 1;
-      box-shadow: 0 4px 12px rgba(46,125,50,0.3);
-    }
-
-    .step-content h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--dark); }
-    .step-content p { font-size: 0.87rem; color: var(--gray-text); line-height: 1.65; }
-
-    .service-detail {
-      background: white;
-      border-radius: 14px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-      padding: 2.25rem;
-      border-left: 5px solid var(--green-main);
-    }
-
-    .service-detail h3 {
-      font-size: 1.1rem; font-weight: 700;
-      color: var(--dark); margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-
-    .service-detail ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .service-detail ul li {
-      display: flex;
-      gap: 0.6rem;
-      font-size: 0.87rem;
-      color: var(--gray-text);
-    }
-
-    .service-detail ul li::before {
-      content: '✓';
-      color: var(--green-main);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    @media (max-width: 768px) {
-      .service-detail { padding: 1.5rem; }
-      .lifecycle-steps::before { left: 23px; }
-      .step-num { width: 46px; height: 46px; font-size: 1rem; }
-    }
-
-    @media (max-width: 480px) {
-      .lifecycle-step { gap: 1rem; }
-      .service-detail h3 { font-size: 0.95rem; }
-    }
-  </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="index.html" class="navbar-brand">
-    <img src="/assets/images/logo.png" alt="Havilah Logo" style="height:44px;width:auto;border-radius:6px;" />
-    <span>HAVILAH<small>Image Developments Ltd</small></span>
-  </a>
-  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="investment.html">Invest</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-  </ul>
-</nav>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<div class="page-header">
-  <h1>Our Services</h1>
-  <p>End-to-end project management, architecture, and real estate investment services.</p>
-</div>
+<!-- ── NAVBAR ── -->
+<header>
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container container-wide">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand" aria-label="Havilah Image Developments Ltd Home">
+          <img src="assets/images/logo.png" alt="Havilah Image Developments Corporate Logo" />
+          <div class="brand-text">
+            <span class="brand-title">HAVILAH</span>
+            <span class="brand-subtitle">Image Developments Ltd</span>
+          </div>
+        </a>
 
-<!-- SCOPE OVERVIEW -->
-<section>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-menu">
+          <div class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
+
+        <ul class="nav-menu" id="primary-nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="services.html" class="nav-link active" aria-current="page">Services</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="investment.html" class="nav-link">Investments</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          
+          <li class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-gold btn-sm">Request Consultation</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="contact.html" class="nav-cta">
+            <span>Get a Quote</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <!-- ── PAGE BANNER ── -->
+  <section class="page-banner" aria-labelledby="services-banner-title">
+    <div class="page-banner-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-banner-content" data-reveal>
+        <span class="section-label section-label-gold">Full-Lifecycle Project Delivery</span>
+        <h1 id="services-banner-title">Architectural & Construction Services</h1>
+        <p>
+          From architectural drafting and structural calculations to turnkey site execution, we deliver projects on time, within budget, and built for generations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CORE SERVICES ── -->
+  <section style="background-color: var(--slate-50);" aria-labelledby="services-grid-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label">Core Capabilities</span>
+        <h2 id="services-grid-heading" class="section-title">Comprehensive <span>Design & Build Disciplines</span></h2>
+        <p class="section-subtitle">
+          We eliminate the friction between designers and contractors by providing integrated, single-point project responsibility.
+        </p>
+      </div>
+
+      <div class="grid-3" data-reveal>
+        <!-- Service 1 -->
+        <article class="project-card" style="padding: 2.25rem;">
+          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;" aria-hidden="true">
+            📐
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--slate-900);">Architectural Design & Planning</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+            Concept designs, photorealistic 3D visualizations, space optimization, master planning, and statutory building approval drawings.
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+            <li>✓ 3D Virtual Renders & Animations</li>
+            <li>✓ Building Approval Compliance</li>
+            <li>✓ Spatial Efficiency Planning</li>
+          </ul>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="project-card" style="padding: 2.25rem;">
+          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;" aria-hidden="true">
+            🏗️
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--slate-900);">Turnkey Construction</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+            Full site civil engineering, structural framing, roofing, masonry, high-end finishing, and mechanical/electrical infrastructure.
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+            <li>✓ Heavy Civil & Structural Works</li>
+            <li>✓ MEP & Electrical Systems</li>
+            <li>✓ Premium Interior/Exterior Finishing</li>
+          </ul>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="project-card" style="padding: 2.25rem;">
+          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--gold-100); color: var(--gold-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;" aria-hidden="true">
+            📋
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--slate-900);">Project Management</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+            Rigorous timeline tracking, subcontractor management, cost control, material procurement, and quality audits at every stage.
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+            <li>✓ Critical Path Schedule Control</li>
+            <li>✓ Bills of Quantities (BOQ) Audit</li>
+            <li>✓ Milestone Verification & Reporting</li>
+          </ul>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="project-card" style="padding: 2.25rem;">
+          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;" aria-hidden="true">
+            🏢
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--slate-900);">Real Estate Development</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+            Mixed-use complexes, residential estates, long-lease syndications, joint-venture developments, and commercial real estate assets.
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+            <li>✓ Joint-Venture Structuring</li>
+            <li>✓ High-Yield Long Lease Models</li>
+            <li>✓ Full Facility Operations</li>
+          </ul>
+        </article>
+
+        <!-- Service 5 -->
+        <article class="project-card" style="padding: 2.25rem;">
+          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--emerald-50); color: var(--emerald-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;" aria-hidden="true">
+            📊
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--slate-900);">Feasibility & Cost Consulting</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+            Pre-construction financial models, development appraisal, ROI forecasts, soil analysis, and risk mitigation strategies.
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+            <li>✓ Detailed Cost Estimates</li>
+            <li>✓ Soil & Geotechnical Evaluation</li>
+            <li>✓ Cash Flow Projections</li>
+          </ul>
+        </article>
+
+        <!-- Service 6 -->
+        <article class="project-card" style="padding: 2.25rem;">
+          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--gold-100); color: var(--gold-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem;" aria-hidden="true">
+            🛠️
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--slate-900);">Renovations & Facility Retrofit</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+            Adaptive reuse of existing buildings, structural remediation, modern interior upgrades, and facade transformations.
+          </p>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+            <li>✓ Modern Facade Upgrades</li>
+            <li>✓ Commercial Interior Fitouts</li>
+            <li>✓ Structural Reinforcement</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DETAILED METHODOLOGY ── -->
+  <section style="background: var(--white); border-top: 1px solid var(--border-light);" aria-labelledby="roadmap-heading">
+    <div class="container">
+      <div class="section-header-center" data-reveal>
+        <span class="section-label section-label-gold">Systematic Execution</span>
+        <h2 id="roadmap-heading" class="section-title">Our 5-Stage <span>Delivery Roadmap</span></h2>
+        <p class="section-subtitle">
+          How Havilah guarantees precision, transparency, and timely milestone handovers on every contract.
+        </p>
+      </div>
+
+      <div class="lifecycle-track" data-reveal>
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">01</div>
+          <div>
+            <h4>Discovery & Brief</h4>
+            <p>Initial client briefing, boundary verification, and structural feasibility analysis.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">02</div>
+          <div>
+            <h4>Architectural Design</h4>
+            <p>Complete 3D model, floor layouts, MEP schematics, and client revision approvals.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">03</div>
+          <div>
+            <h4>Permitting & BOQ</h4>
+            <p>Statutory approvals from planning authorities and locked-in cost budgeting.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">04</div>
+          <div>
+            <h4>Construction Build</h4>
+            <p>Active site operations, quality testing of concrete/steel, and scheduled inspections.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-node">
+          <div class="lifecycle-icon" aria-hidden="true">05</div>
+          <div>
+            <h4>Final Handover</h4>
+            <p>Comprehensive snag-list signoff, warranty issuance, and keys delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <div class="cta-band-luxury" aria-labelledby="cta-services-heading">
+    <div class="container" data-reveal>
+      <h2 id="cta-services-heading" class="cta-band-title">Request a Comprehensive Project Proposal</h2>
+      <p class="cta-band-subtitle">
+        Speak with our lead architects and project managers to review your architectural plans, site requirements, and budget estimates.
+      </p>
+      <div class="cta-actions-group">
+        <a href="contact.html" class="btn btn-gold btn-lg">Request Project Consultation</a>
+        <a href="projects.html" class="btn btn-outline-light btn-lg">View Past Projects</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer-luxury" role="contentinfo">
   <div class="container">
-    <div data-reveal style="margin-bottom:3rem;">
-      <span class="section-label">Scope of Services</span>
-      <h2 class="section-title">Everything You Need, <span>Under One Roof</span></h2>
-      <p class="section-subtitle">From project initiation through to handover — Havilah manages every phase with precision, accountability and innovation.</p>
-    </div>
-    <div class="grid-2" data-reveal style="gap:2rem;">
-      <div class="service-detail">
-        <h3>
-          <div class="icon-circle" style="margin:0;flex-shrink:0;width:42px;height:42px;">
-            <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-          </div>
-          Project Management
-        </h3>
-        <ul>
-          <li>PM Plan, RACI matrix and communication plan</li>
-          <li>Reporting cadence and stakeholder coordination</li>
-          <li>Master schedule and milestone tracking</li>
-          <li>Cost baseline, cash-flow and earned-value tracking</li>
-          <li>Risk management and proactive issue resolution</li>
-        </ul>
+    <div class="footer-grid-luxury">
+      <div class="footer-col">
+        <h4>Havilah Image Developments</h4>
+        <p class="footer-desc">
+          An architect-led project management and construction practice delivering residential, commercial, and institutional projects across Nigeria with 15+ years of proven expertise.
+        </p>
+        <div class="footer-rc-badge">
+          <span aria-hidden="true">🏛️</span>
+          <span>RC 1492175 · Incorporated May 2018</span>
+        </div>
       </div>
-      <div class="service-detail">
-        <h3>
-          <div class="icon-circle" style="margin:0;flex-shrink:0;width:42px;height:42px;">
-            <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
-          </div>
-          Architecture & Design
-        </h3>
-        <ul>
-          <li>Concept design and schematic planning</li>
-          <li>Design coordination across all disciplines</li>
-          <li>Permits and regulatory approvals (LASBCA, LSC, etc.)</li>
-          <li>Interior architecture and space planning</li>
-          <li>Landscape architecture and external works</li>
-        </ul>
-      </div>
-      <div class="service-detail">
-        <h3>
-          <div class="icon-circle" style="margin:0;flex-shrink:0;width:42px;height:42px;">
-            <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg>
-          </div>
-          Procurement & Tender
-        </h3>
-        <ul>
-          <li>Tender strategy development</li>
-          <li>Bid documentation and analysis</li>
-          <li>Clarifications and negotiations with contractors</li>
-          <li>Award and contract management</li>
-          <li>Quantity surveying and cost control</li>
-        </ul>
-      </div>
-      <div class="service-detail">
-        <h3>
-          <div class="icon-circle" style="margin:0;flex-shrink:0;width:42px;height:42px;">
-            <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
-          </div>
-          Construction Management
-        </h3>
-        <ul>
-          <li>Site mobilization and HSE plan</li>
-          <li>QA/QC regime and quality standards</li>
-          <li>Construction supervision and coordination</li>
-          <li>Progress meetings and minutes</li>
-          <li>Testing, commissioning and snag management</li>
-        </ul>
-      </div>
-      <div class="service-detail">
-        <h3>
-          <div class="icon-circle" style="margin:0;flex-shrink:0;width:42px;height:42px;">
-            <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          </div>
-          Real Estate Investment
-        </h3>
-        <ul>
-          <li>Structured investment opportunity design</li>
-          <li>Legal agreements and subscription forms</li>
-          <li>16–20 year lease options with transparent reporting</li>
-          <li>Long-lease commercial and residential units</li>
-          <li>Investor fund accountability and management</li>
-        </ul>
-      </div>
-      <div class="service-detail">
-        <h3>
-          <div class="icon-circle" style="margin:0;flex-shrink:0;width:42px;height:42px;">
-            <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-          </div>
-          Close-out & Handover
-        </h3>
-        <ul>
-          <li>Final inspection and defects management</li>
-          <li>As-built documentation</li>
-          <li>Commissioning and testing sign-off</li>
-          <li>Keys, warranties and maintenance manuals</li>
-          <li>Post-handover support and facility management planning</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- LIFECYCLE -->
-<section style="background:var(--gray-light);">
-  <div class="container">
-    <div class="grid-2" style="gap:4rem;align-items:center;" data-reveal>
-      <div>
-        <span class="section-label">Our Methodology</span>
-        <h2 class="section-title">A Structured <span>Project Lifecycle</span></h2>
-        <p style="color:var(--gray-text);margin-bottom:2rem;line-height:1.8;">Havilah Image Development Ltd adopts a structured project management lifecycle that ensures projects are delivered on time, within budget, and to the highest quality standards. This cyclical approach allows for continuous monitoring, proactive risk management, and seamless coordination among all stakeholders.</p>
-        <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Company</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="projects.html">Project Portfolio</a></li>
+          <li><a href="investment.html">Investment Plans</a></li>
+          <li><a href="contact.html">Contact & Consultation</a></li>
+        </ul>
       </div>
-      <div class="lifecycle-steps">
-        <div class="lifecycle-step">
-          <div class="step-num">1</div>
-          <div class="step-content">
-            <h3>Initiation & Mobilization</h3>
-            <p>Project brief, stakeholder alignment, team mobilization, site assessment and preliminary planning to get every project off to the right start.</p>
+
+      <div class="footer-col">
+        <h4>Banking Details</h4>
+        <div class="footer-bank-box">
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">First City Monument Bank (FCMB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-fcmb>6070789013</strong>
+            </div>
           </div>
-        </div>
-        <div class="lifecycle-step">
-          <div class="step-num">2</div>
-          <div class="step-content">
-            <h3>Design Management & Permitting</h3>
-            <p>Architectural concept, design coordination across all disciplines, regulatory submissions and approval management (LASBCA, PTPPL, LSC).</p>
-          </div>
-        </div>
-        <div class="lifecycle-step">
-          <div class="step-num">3</div>
-          <div class="step-content">
-            <h3>Procurement & Award</h3>
-            <p>Tender documentation, bid analysis, contractor clarifications, negotiation and formal contract award to best-value suppliers.</p>
-          </div>
-        </div>
-        <div class="lifecycle-step">
-          <div class="step-num">4</div>
-          <div class="step-content">
-            <h3>Construction Management</h3>
-            <p>Site mobilization, HSE plan, QA/QC regime, daily supervision, progress reporting and stakeholder coordination throughout the build.</p>
-          </div>
-        </div>
-        <div class="lifecycle-step">
-          <div class="step-num">5</div>
-          <div class="step-content">
-            <h3>Testing & Commissioning</h3>
-            <p>Systematic testing of all systems and services, snag list management and defects resolution prior to handover.</p>
-          </div>
-        </div>
-        <div class="lifecycle-step">
-          <div class="step-num" style="background:var(--gold);color:#1a1a1a;">6</div>
-          <div class="step-content">
-            <h3>Close-out & Handover</h3>
-            <p>Final inspections, as-built documentation, warranties, maintenance manuals and formal handover to the client.</p>
+          <div class="footer-bank-item">
+            <div class="footer-bank-title">Guaranty Trust Bank (GTB)</div>
+            <div class="footer-bank-detail">
+              <span>Account No:</span>
+              <strong data-bind-gtb>0427250739</strong>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- CTA -->
-<div class="cta-band">
-  <h2>Let's Bring Your Project to Life</h2>
-  <p>From a single apartment to a full mixed-use development — we have the expertise and team to deliver it.</p>
-  <div class="btn-actions">
-    <a href="contact.html" class="btn btn-gold">Get In Touch</a>
-    <a href="investment.html" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5);">Investment Plans</a>
-  </div>
-</div>
+      <div class="footer-col">
+        <h4>Head Office</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p data-bind-address>
+            7, Ijaoye Street (1st floor)<br>
+            Near WAEC, Jibowu, Yaba<br>
+            Lagos State, Nigeria
+          </p>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:09133329547" data-bind-phone>09133329547</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:hidlimited2015@gmail.com" data-bind-email>hidlimited2015@gmail.com</a>
+        </div>
+      </div>
+    </div>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <h4>Havilah Image Developments Ltd</h4>
-      <p>An architect-led project management practice delivering residential, commercial and institutional projects across Nigeria with 15+ years of proven expertise.</p>
-      <p style="margin-top:1rem;">RC 1492175 · Incorporated May 2018</p>
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved. · RC 1492175 · Federal Republic of Nigeria</span>
+      <a href="admin/index.html" style="color: var(--slate-500); font-size: 0.8rem; text-decoration: none;" title="Staff Management Portal">Staff / Admin Login</a>
     </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="services.html">Our Services</a></li>
-        <li><a href="projects.html">Past Projects</a></li>
-        <li><a href="investment.html">Investment Plans</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>7, Ijaoye Street (1st floor)<br>Near WAEC, Jibowu, Yaba<br>Lagos State, Nigeria</p>
-      <p style="margin-top:0.75rem;"><a href="tel:09133329547">09133329547</a></p>
-      <p><a href="mailto:hidlimited2015@gmail.com">hidlimited2015@gmail.com</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Havilah Image Developments Ltd. All rights reserved.</span>
-    <span>RC 1492175 · Federal Republic of Nigeria</span>
   </div>
 </footer>
 
+<script src="assets/js/data-store.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<script>
-  const servicesEscape = (value) => String(value || '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
-  fetch('_data/services.json').then((response) => response.json()).then((data) => {
-    document.querySelector('.page-header h1').textContent = data.page_title;
-    document.querySelector('.page-header p').textContent = data.page_intro;
-    const section = document.querySelector('section .container');
-    section.querySelector('.section-title').textContent = data.section_title;
-    section.querySelector('.section-subtitle').textContent = data.section_intro;
-    const grid = section.querySelector('.grid-2');
-    grid.innerHTML = (data.services || []).map((service) => `<div class="service-detail"><h3>${servicesEscape(service.title)}</h3><ul>${(service.items || []).map((item) => `<li>${servicesEscape(item)}</li>`).join('')}</ul></div>`).join('');
-    const lifecycleSection = document.querySelectorAll('section')[1];
-    lifecycleSection.querySelector('.section-title').textContent = data.methodology_title;
-    lifecycleSection.querySelector('p').textContent = data.methodology_intro;
-    lifecycleSection.querySelector('.lifecycle-steps').innerHTML = (data.lifecycle || []).map((step, index) => `<div class="lifecycle-step"><div class="step-num">${index + 1}</div><div class="step-content"><h3>${servicesEscape(step.title)}</h3><p>${servicesEscape(step.description)}</p></div></div>`).join('');
-  });
-</script>
 </body>
 </html>
