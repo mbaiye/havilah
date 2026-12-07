@@ -1,841 +1,714 @@
 /**
- * Havilah Image Developments Ltd - Admin Control Center JS
- * Complete visual management for projects, investments, team, company info, and leads.
+ * Havilah website admin.
+ * Edits the site's _data/*.json files. Changes are kept as a draft in this browser
+ * until "Publish to website", which sends them to /api/admin/publish (a Netlify Function)
+ * that commits them to GitHub; Netlify then redeploys the site.
  */
+'use strict';
+{
+  const API = '/api/admin';
+  const FILES = ['projects', 'investment', 'team', 'home', 'about', 'services', 'company'];
+  const LABEL = { projects: 'Projects', investment: 'Investment units', team: 'Team', home: 'Home page text', about: 'About page text', services: 'Services page text', company: 'Contact and bank details' };
+  const DRAFT_KEY = 'havilah_admin_draft_v2';
+  const DONE_KEY = 'havilah_admin_enquiries_done';
+  const PLANS = ['Outright (1–3 months)', '6 payments (1–6 months)', '12 payments (1–12 months)'];
+  const CATS = ['residential', 'commercial', 'institutional'];
 
-// State
-let currentTab = 'overview';
-let editingProjectId = null;
-let editingSpaceIdx = null;
-let editingMemberIdx = null;
+  let live = {};      // what is published
+  let data = {};      // what is being edited
+  let blobs = {};     // uploaded photo path -> GitHub blob sha (not yet published)
+  const previews = {}; // uploaded photo path -> local preview URL
+  let view = 'start';
+  const open = {};    // list path -> index of the open card
+  let session = {};
+  let enquiries = null;
+  let enqFilter = 'new';
+  let justPublished = false;
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await initSecurityEngine();
-  initLockScreen();
-  initNavigation();
-  initDashboard();
-  initInactivityTimer();
-});
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-// ── CRYPTOGRAPHIC SECURITY & AUTH ENGINE ──
-const DEFAULT_ADMIN_EMAIL = 'admin@havilah.ng';
-const DEFAULT_ADMIN_PASS = 'Havilah@2026!';
-const SALT = 'havilah_secure_salt_2026_';
-
-async function hashPassword(password) {
-  const enc = new TextEncoder().encode(SALT + password);
-  const buf = await crypto.subtle.digest('SHA-256', enc);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function initSecurityEngine() {
-  if (!localStorage.getItem('havilah_auth_email')) {
-    localStorage.setItem('havilah_auth_email', DEFAULT_ADMIN_EMAIL);
-  }
-  if (!localStorage.getItem('havilah_auth_pw_hash')) {
-    const defaultHash = await hashPassword(DEFAULT_ADMIN_PASS);
-    localStorage.setItem('havilah_auth_pw_hash', defaultHash);
-  }
-}
-
-function isAuthenticated() {
-  const sessionToken = sessionStorage.getItem('havilah_admin_authenticated');
-  if (sessionToken === 'true') return true;
-
-  const persistentToken = localStorage.getItem('havilah_admin_remember_token');
-  const tokenExpiry = parseInt(localStorage.getItem('havilah_admin_token_expiry') || '0', 10);
-  if (persistentToken === 'true' && tokenExpiry > Date.now()) {
-    return true;
-  }
-  return false;
-}
-
-// ── ADMIN LOGIN SCREEN & BRUTE FORCE PROTECTION ──
-function initLockScreen() {
-  const overlay = document.getElementById('lock-screen');
-  const emailInput = document.getElementById('admin-email-input');
-  const pwInput = document.getElementById('admin-pw-input');
-  const unlockBtn = document.getElementById('admin-unlock-btn');
-  const alertBox = document.getElementById('login-error-alert');
-  const rememberCheckbox = document.getElementById('admin-remember-me');
-  const togglePwBtn = document.getElementById('toggle-pw-visibility');
-
-  // Check existing authenticated state
-  if (isAuthenticated()) {
-    if (overlay) overlay.style.display = 'none';
-    return;
+  // ── API ──
+  async function api(path, opts = {}) {
+    const res = await fetch(API + path, {
+      credentials: 'same-origin',
+      ...opts,
+      headers: { 'x-havilah-admin': '1', ...(opts.body ? { 'content-type': 'application/json' } : {}) }
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.status === 401 && path !== '/login' && path !== '/session') { showLogin('Your session ended. Please sign in again. Your changes are kept.'); }
+    if (!res.ok) throw Object.assign(new Error(body.error || `Something went wrong (${res.status}).`), { status: res.status });
+    return body;
   }
 
-  // Pre-fill email
-  const savedEmail = localStorage.getItem('havilah_auth_email') || DEFAULT_ADMIN_EMAIL;
-  if (emailInput) emailInput.value = savedEmail;
+  // ── Toast ──
+  let toastTimer;
+  function toast(msg, err = false) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.toggle('err', err);
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, err ? 6000 : 3000);
+  }
 
-  // Toggle show/hide password
-  togglePwBtn?.addEventListener('click', () => {
-    if (pwInput.type === 'password') {
-      pwInput.type = 'text';
-      togglePwBtn.textContent = 'Hide';
-    } else {
-      pwInput.type = 'password';
-      togglePwBtn.textContent = 'Show';
+  // ── Sign in ──
+  function showLogin(msg = '') {
+    $('#app').hidden = true;
+    $('#login').hidden = false;
+    const m = $('#login-msg');
+    m.textContent = msg;
+    m.hidden = !msg;
+    $('#login-password').value = '';
+    $('#login-password').focus();
+  }
+
+  $('#pw-toggle').addEventListener('click', () => {
+    const i = $('#login-password');
+    i.type = i.type === 'password' ? 'text' : 'password';
+    $('#pw-toggle').textContent = i.type === 'password' ? 'Show' : 'Hide';
+  });
+
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = $('#login-password').value;
+    if (!pw) { showLogin('Enter your password.'); return; }
+    const btn = $('#login-btn');
+    btn.disabled = true; btn.textContent = 'Signing in…';
+    try {
+      await api('/login', { method: 'POST', body: JSON.stringify({ password: pw }) });
+      await boot();
+    } catch (err) {
+      showLogin(err.status === 429 ? 'Too many attempts. Wait a minute and try again.' : err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Sign in';
     }
   });
 
-  const checkLockout = () => {
-    const lockoutUntil = parseInt(localStorage.getItem('havilah_lockout_until') || '0', 10);
-    const now = Date.now();
-    if (lockoutUntil > now) {
-      const remainingSecs = Math.ceil((lockoutUntil - now) / 1000);
-      if (alertBox) {
-        alertBox.className = 'login-alert-box warning';
-        alertBox.innerHTML = `⚠️ <strong>Account temporarily locked.</strong><br>Too many failed attempts. Try again in <strong>${remainingSecs}s</strong>.`;
-        alertBox.style.display = 'block';
-      }
-      if (unlockBtn) unlockBtn.disabled = true;
-      return true;
-    }
-    if (unlockBtn) unlockBtn.disabled = false;
-    return false;
-  };
-
-  checkLockout();
-  setInterval(checkLockout, 1000);
-
-  const attemptLogin = async () => {
-    if (checkLockout()) return;
-
-    const emailVal = emailInput.value.trim().toLowerCase();
-    const pwVal = pwInput.value;
-
-    if (!emailVal || !pwVal) {
-      if (alertBox) {
-        alertBox.className = 'login-alert-box';
-        alertBox.textContent = 'Please enter both your admin email and password.';
-        alertBox.style.display = 'block';
-      }
+  async function boot() {
+    try {
+      session = await api('/session');
+    } catch (err) {
+      showLogin(err.status === 503 ? err.message : '');
       return;
     }
+    await loadContent();
+    $('#login').hidden = true;
+    $('#app').hidden = false;
+    const warn = $('#setup-warning');
+    warn.hidden = session.publishing;
+    warn.textContent = session.publishing ? '' : 'Publishing is not connected yet, so changes cannot go live. Ask your web developer to add the GitHub token in Netlify.';
+    go(location.hash.slice(1) || 'start');
+    if (session.enquiries) loadEnquiries(true);
+  }
 
-    const storedEmail = (localStorage.getItem('havilah_auth_email') || DEFAULT_ADMIN_EMAIL).toLowerCase();
-    const storedHash = localStorage.getItem('havilah_auth_pw_hash');
-    const inputHash = await hashPassword(pwVal);
-
-    if (emailVal === storedEmail && inputHash === storedHash) {
-      // Successful Login
-      localStorage.removeItem('havilah_failed_attempts');
-      localStorage.removeItem('havilah_lockout_until');
-
-      if (rememberCheckbox?.checked) {
-        localStorage.setItem('havilah_admin_remember_token', 'true');
-        localStorage.setItem('havilah_admin_token_expiry', String(Date.now() + 30 * 24 * 3600 * 1000));
-      } else {
-        sessionStorage.setItem('havilah_admin_authenticated', 'true');
+  // ── Content and drafts ──
+  async function loadContent() {
+    const t = Date.now();
+    const got = await Promise.all(FILES.map(f => fetch(`../_data/${f}.json?t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
+    FILES.forEach((f, i) => { live[f] = got[i] || {}; });
+    data = clone(live);
+    blobs = {};
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (d && d.data) {
+        FILES.forEach(f => { if (d.data[f]) data[f] = d.data[f]; });
+        blobs = d.blobs || {};
+        if (changed().length) toast(`Restored your unpublished changes from ${new Date(d.saved).toLocaleString()}.`);
       }
+    } catch (e) { /* ignore a broken draft */ }
+  }
 
-      overlay.style.transition = 'opacity 0.3s ease';
-      overlay.style.opacity = '0';
-      setTimeout(() => { overlay.style.display = 'none'; }, 300);
-      showToast('Welcome to Havilah Admin Portal', 'success');
-    } else {
-      // Failed Login
-      let failedAttempts = parseInt(localStorage.getItem('havilah_failed_attempts') || '0', 10) + 1;
-      localStorage.setItem('havilah_failed_attempts', String(failedAttempts));
+  const changed = () => FILES.filter(f => JSON.stringify(data[f]) !== JSON.stringify(live[f]));
 
-      pwInput.classList.add('shake');
-      setTimeout(() => pwInput.classList.remove('shake'), 400);
+  function touched() {
+    justPublished = false;
+    const ch = changed();
+    try {
+      if (ch.length) localStorage.setItem(DRAFT_KEY, JSON.stringify({ data: Object.fromEntries(ch.map(f => [f, data[f]])), blobs, saved: Date.now() }));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch (e) { toast('This browser could not save a draft. Publish soon so nothing is lost.', true); }
+    bar();
+  }
 
-      if (failedAttempts >= 5) {
-        const lockoutTime = Date.now() + 5 * 60 * 1000; // 5 minute lock
-        localStorage.setItem('havilah_lockout_until', String(lockoutTime));
-        checkLockout();
-      } else {
-        const remaining = 5 - failedAttempts;
-        if (alertBox) {
-          alertBox.className = 'login-alert-box';
-          alertBox.innerHTML = `❌ <strong>Invalid credentials.</strong><br>${remaining} attempt${remaining === 1 ? '' : 's'} remaining before 5-minute lockout.`;
-          alertBox.style.display = 'block';
-        }
+  function bar() {
+    const ch = changed();
+    const p = $('#publish');
+    p.classList.toggle('dirty', ch.length > 0);
+    p.classList.toggle('done', !ch.length && justPublished);
+    $('#publish-text').textContent = ch.length
+      ? `Not yet on the website: ${ch.map(f => LABEL[f]).join(', ')}.`
+      : justPublished ? 'Published. The website shows your changes in about a minute.' : 'Everything is published.';
+    $('#publish-btn').disabled = !ch.length || !session.publishing;
+    $('#discard-btn').hidden = !ch.length;
+  }
+
+  async function publish() {
+    const ch = changed();
+    if (!ch.length) return;
+    normaliseTeam();
+    const json = JSON.stringify(ch.map(f => data[f]));
+    const used = Object.entries(blobs).filter(([p]) => json.includes(p)).map(([path, sha]) => ({ path, sha }));
+    const btn = $('#publish-btn');
+    btn.disabled = true; btn.textContent = 'Publishing…';
+    try {
+      await api('/publish', { method: 'POST', body: JSON.stringify({ data: Object.fromEntries(ch.map(f => [f, data[f]])), blobs: used }) });
+      live = clone(data);
+      blobs = {};
+      localStorage.removeItem(DRAFT_KEY);
+      justPublished = true;
+      toast('Published to the website.');
+    } catch (err) {
+      toast(`Not published: ${err.message}`, true);
+    } finally {
+      btn.textContent = 'Publish to website';
+      bar();
+    }
+  }
+
+  function discard() {
+    const ch = changed();
+    if (!ch.length || !confirm(`Throw away your unpublished changes to ${ch.map(f => LABEL[f]).join(', ')}? This cannot be undone.`)) return;
+    data = clone(live);
+    blobs = {};
+    localStorage.removeItem(DRAFT_KEY);
+    render();
+    bar();
+    toast('Changes discarded.');
+  }
+
+  // ── Paths: "projects.projects.2.title" ──
+  function getPath(path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), data); }
+  function setPath(path, value) {
+    const keys = path.split('.');
+    const last = keys.pop();
+    const obj = keys.reduce((o, k) => (o[k] ??= /^\d+$/.test(k) ? [] : {}), data);
+    obj[last] = value;
+  }
+
+  // ── Money helpers (stored like "₦2.4m – ₦2.8m" and "₦28m / ₦31m / ₦34m") ──
+  const num = (s) => { const n = parseFloat(String(s ?? '').replace(/[^\d.]/g, '')); return isNaN(n) ? '' : n; };
+  const m = (n) => (n === '' || n == null ? '' : `₦${+n}m`);
+  const rentParts = (s) => { const p = String(s || '').split(/[–-]/).map(num); return [p[0] ?? '', p[p.length - 1] ?? '']; };
+  const rentString = (lo, hi) => (lo === '' && hi === '') ? '' : (lo === hi || hi === '' ? m(lo) : lo === '' ? m(hi) : `${m(lo)} – ${m(hi)}`);
+  const priceCell = (space, t, p) => num(String((space.prices || [])[t] || '').split('/')[p]);
+  const tierYears = () => (data.investment.tiers || []).map(t => parseInt(t.label, 10) || '');
+
+  // ── Photos ──
+  const src = (path) => previews[path] || (path ? `../${path}` : '');
+  const slug = (s) => String(s || 'photo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'photo';
+  let pickTarget = null;
+
+  function pickPhoto(target) {
+    pickTarget = target;
+    const fi = $('#file-input');
+    fi.multiple = !!target.multiple;
+    fi.value = '';
+    fi.click();
+  }
+
+  $('#file-input').addEventListener('change', async (e) => {
+    const files = [...e.target.files];
+    const target = pickTarget;
+    if (!files.length || !target) return;
+    for (const file of files) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast(`${file.name} is not a JPEG, PNG or WebP photo.`, true); continue; }
+      toast(`Uploading ${file.name}…`);
+      try {
+        const { blob, url } = await shrink(file);
+        const path = `assets/images/uploads/${slug(target.name)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.jpg`;
+        const base64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+        const out = await api('/upload', { method: 'POST', body: JSON.stringify({ path, base64 }) });
+        blobs[out.path] = out.sha;
+        previews[out.path] = url;
+        target.done(out.path);
+        touched();
+        render();
+        toast('Photo added. Publish to put it on the website.');
+      } catch (err) {
+        toast(`Photo not added: ${err.message}`, true);
       }
     }
-  };
-
-  unlockBtn?.addEventListener('click', attemptLogin);
-  document.getElementById('admin-login-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    attemptLogin();
-  });
-}
-
-function lockAdmin() {
-  sessionStorage.removeItem('havilah_admin_authenticated');
-  localStorage.removeItem('havilah_admin_remember_token');
-  localStorage.removeItem('havilah_admin_token_expiry');
-  window.location.reload();
-}
-
-function initInactivityTimer() {
-  let timer;
-  const resetTimer = () => {
-    clearTimeout(timer);
-    // Only auto-logout session storage users after 30 mins
-    if (!localStorage.getItem('havilah_admin_remember_token')) {
-      timer = setTimeout(() => {
-        if (sessionStorage.getItem('havilah_admin_authenticated') === 'true') {
-          sessionStorage.removeItem('havilah_admin_authenticated');
-          alert('Session expired due to 30 minutes of inactivity. Please sign in again.');
-          window.location.reload();
-        }
-      }, 30 * 60 * 1000);
-    }
-  };
-  window.addEventListener('mousemove', resetTimer);
-  window.addEventListener('keydown', resetTimer);
-  window.addEventListener('click', resetTimer);
-  resetTimer();
-}
-
-// ── TAB NAVIGATION ──
-function initNavigation() {
-  const navItems = document.querySelectorAll('.admin-nav-item');
-  const panes = document.querySelectorAll('.admin-tab-pane');
-  const topbarTitle = document.getElementById('topbar-active-title');
-
-  navItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetTab = item.dataset.tab;
-      if (!targetTab) return;
-
-      navItems.forEach(n => n.classList.remove('active'));
-      item.classList.add('active');
-
-      panes.forEach(p => p.classList.remove('active'));
-      const activePane = document.getElementById(`tab-${targetTab}`);
-      if (activePane) activePane.classList.add('active');
-
-      currentTab = targetTab;
-      if (topbarTitle) topbarTitle.textContent = item.querySelector('span')?.textContent || 'Admin';
-
-      // Load specific tab content
-      refreshTabContent(targetTab);
-    });
   });
 
-  // Mobile sidebar toggle
-  const sidebar = document.querySelector('.admin-sidebar');
-  const toggleBtn = document.getElementById('sidebar-toggle-btn');
-  toggleBtn?.addEventListener('click', () => {
-    sidebar?.classList.toggle('open');
+  // Resize to at most 1800px on the long side and save as JPEG, so pages stay fast.
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale);
+    c.height = Math.round(bmp.height * scale);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    return { blob, url: URL.createObjectURL(blob) };
+  }
+
+  // Photos that are uploaded but not yet published have no file on the site after a reload.
+  document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && e.target.closest('#app')) { e.target.classList.add('missing'); e.target.alt = 'Photo appears after publishing'; } }, true);
+
+  // ── Navigation ──
+  function go(v) {
+    view = VIEWS[v] ? v : 'start';
+    if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
+    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === view && a.closest('.side-nav')));
+    render();
+    window.scrollTo(0, 0);
+    if (view === 'enquiries') loadEnquiries();
+  }
+  window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+  function render() {
+    $('#view').innerHTML = VIEWS[view]();
+    bar();
+  }
+
+  // ── Building blocks ──
+  const field = (label, path, { type = 'text', hint = '', rows = 0, mirror = false, cls = '' } = {}) => {
+    const v = getPath(path) ?? '';
+    const id = 'f-' + path.replace(/\./g, '-');
+    const input = rows
+      ? `<textarea id="${id}" data-k="${path}" class="${cls}" rows="${rows}">${esc(v)}</textarea>`
+      : `<input id="${id}" type="${type}" data-k="${path}"${type === 'number' ? ' data-t="num" inputmode="decimal" min="0"' : ''}${mirror ? ' data-mirror' : ''} value="${esc(v)}" />`;
+    return `<div class="field"><label for="${id}">${esc(label)}${hint ? `<span class="hint">${esc(hint)}</span>` : ''}</label>${input}</div>`;
+  };
+
+  const listControls = (list, i, len) => `
+    <span class="ctrl">
+      <button type="button" class="icon-btn" data-action="up" data-list="${list}" data-i="${i}" aria-label="Move up"${i === 0 ? ' disabled' : ''}>↑</button>
+      <button type="button" class="icon-btn" data-action="down" data-list="${list}" data-i="${i}" aria-label="Move down"${i === len - 1 ? ' disabled' : ''}>↓</button>
+      <span class="edit">Edit</span>
+    </span>`;
+
+  const card = (list, i, len, summary, body, delLabel) => `
+    <details class="card" data-list="${list}" data-i="${i}"${open[list] === i ? ' open' : ''}>
+      <summary>${summary}${listControls(list, i, len)}</summary>
+      <div class="card-body">${body}
+        <div class="card-foot"><button type="button" class="btn btn-danger btn-sm" data-action="delete" data-list="${list}" data-i="${i}">${esc(delLabel)}</button></div>
+      </div>
+    </details>`;
+
+  const singlePhoto = (label, path, name, tall = false) => {
+    const v = getPath(path);
+    return `<div class="field"><span class="lbl">${esc(label)}</span>
+      <div class="single-photo">
+        ${v ? `<img src="${esc(src(v))}" alt="" class="${tall ? 'tall' : ''}" />` : '<span class="muted small">No photo yet</span>'}
+        <button type="button" class="btn btn-line btn-sm" data-action="set-photo" data-path="${path}" data-name="${esc(name)}">${v ? 'Replace photo' : 'Upload photo'}</button>
+        ${v ? `<button type="button" class="link-btn" data-action="clear-photo" data-path="${path}">Remove</button>` : ''}
+      </div></div>`;
+  };
+
+  // ── Views ──
+  const VIEWS = {
+    start() {
+      const p = data.projects.projects || [], s = data.investment.spaces || [], t = data.team.members || [];
+      const enq = enquiries ? enquiries.filter(e => !doneSet().has(e.id)).length : null;
+      const tile = (v, h, d, n) => `<a class="tile" href="#${v}" data-nav="${v}"><h2>${h}</h2><p>${d}</p>${n ? `<span class="n">${n}</span>` : ''}</a>`;
+      return `
+        <div class="head"><div><h1>What would you like to update?</h1><p>Make your changes, then press <b>Publish to website</b> at the bottom of the screen. Nothing changes on the website until you publish.</p></div></div>
+        <div class="tiles">
+          ${tile('enquiries', 'Enquiries', 'Messages sent from the contact and reservation forms.', enq == null ? '' : enq ? `${plural(enq, 'new enquiry').replace('enquirys', 'enquiries')}` : 'No new enquiries')}
+          ${tile('projects', 'Projects', 'Add a finished or ongoing project, its photos and description.', plural(p.length, 'project'))}
+          ${tile('investment', 'Investment units', 'Units available, rent, lease prices and flyers for Surulere.', `${s.reduce((a, x) => a + (+x.units || 0), 0)} units listed`)}
+          ${tile('team', 'Team', 'Directors and operations staff on the About page.', `${t.length} ${t.length === 1 ? 'person' : 'people'}`)}
+          ${tile('pages', 'Page text', 'Headlines and paragraphs on the Home, About and Services pages.', '')}
+          ${tile('company', 'Contact and bank details', 'Phone, email, office address and account numbers.', '')}
+        </div>
+        <div class="steps-how"><h2>How it works</h2>
+          <ol><li>Open a section and change what you need. Your work is saved in this browser as you type.</li>
+          <li>Press <b>Publish to website</b>. The site updates about a minute later.</li>
+          <li>Changed your mind before publishing? Press <b>Discard changes</b>.</li></ol>
+        </div>`;
+    },
+
+    projects() {
+      const list = data.projects.projects ||= [];
+      return `
+        <div class="head"><div><h1>Projects</h1><p>The first three appear on the home page. Use the arrows to change the order.</p></div>
+          <button type="button" class="btn btn-primary" data-action="add" data-list="projects.projects">Add a project</button></div>
+        ${list.length ? list.map((p, i) => card('projects.projects', i, list.length,
+          `${p.images?.[0] ? `<img class="thumb" src="${esc(src(p.images[0]))}" alt="" />` : '<span class="thumb"></span>'}
+           <span><span class="t" data-mirror-of="projects.projects.${i}.title">${esc(p.title || 'Untitled project')}</span><span class="m">${p.status === 'completed' ? 'Completed' : 'Ongoing or proposed'} · ${esc(p.location || 'No location')} · ${plural((p.images || []).length, 'photo')}</span></span>`,
+          `${field('Project name', `projects.projects.${i}.title`, { mirror: true })}
+           <div class="field"><span class="lbl">Status</span><div class="checks">
+             ${[['completed', 'Completed'], ['ongoing', 'Ongoing or proposed']].map(([v, l]) => `<label class="check"><input type="radio" name="st-${i}" data-k="projects.projects.${i}.status" value="${v}"${p.status === v ? ' checked' : ''} /> ${l}</label>`).join('')}
+           </div></div>
+           <div class="field"><span class="lbl">Type <span class="hint">Used by the filter buttons on the Projects page. Tick all that apply.</span></span><div class="checks">
+             ${CATS.map(c => `<label class="check"><input type="checkbox" data-cat="${i}" value="${c}"${(p.category || []).includes(c) ? ' checked' : ''} /> ${cap(c)}</label>`).join('')}
+           </div></div>
+           <div class="row">${field('Location', `projects.projects.${i}.location`, { hint: 'e.g. Ikorodu, Lagos' })}${field('Year or stage', `projects.projects.${i}.year`, { hint: 'e.g. 2024–2025, or Design + Build' })}</div>
+           ${field('Description', `projects.projects.${i}.description`, { rows: 4, hint: 'One or two sentences about the work you did.' })}
+           <div class="field"><span class="lbl">Photos <span class="hint">The first photo is the cover. Large photos are resized for you.</span></span>
+             <div class="photos">
+               ${(p.images || []).map((img, k, arr) => `<div class="photo"><img src="${esc(src(img))}" alt="" loading="lazy" />
+                 <div class="bar">${k === 0 ? '<span class="cover">Cover</span>' : `<button type="button" class="icon-btn" data-action="photo-move" data-i="${i}" data-k="${k}" data-d="-1" aria-label="Move photo left">←</button>`}
+                 ${k < arr.length - 1 ? `<button type="button" class="icon-btn" data-action="photo-move" data-i="${i}" data-k="${k}" data-d="1" aria-label="Move photo right">→</button>` : '<span></span>'}
+                 <button type="button" class="icon-btn" data-action="photo-del" data-i="${i}" data-k="${k}" aria-label="Remove photo">×</button></div></div>`).join('')}
+               <button type="button" class="add-photo" data-action="photo-add" data-i="${i}">+ Add photos</button>
+             </div></div>`,
+          'Delete this project')).join('') : '<p class="empty">No projects yet. Press “Add a project”.</p>'}`;
+    },
+
+    investment() {
+      const inv = data.investment;
+      const spaces = inv.spaces ||= [], flyers = inv.flyers ||= [], tiers = inv.tiers ||= [];
+      const years = tierYears();
+      return `
+        <div class="head"><div><h1>Investment units</h1><p>The Surulere building on the Investment page. Prices are in millions of naira.</p></div></div>
+        <section class="panel"><h2>Headline figures</h2>
+          <div class="row">${field('Projected return a year (%)', 'investment.roi_percent', { type: 'number', hint: 'Shown on the home page.' })}</div>
+          <div class="field"><span class="lbl">Lease lengths <span class="hint">The three options on the calculator and price tables.</span></span>
+            <div class="scroll"><table class="price-grid"><thead><tr><th>Option</th><th>Years</th><th>Total return over (%)</th></tr></thead><tbody>
+            ${tiers.map((t, k) => `<tr><th>${k + 1}</th><td><input type="number" min="1" inputmode="numeric" data-tier="${k}" data-part="years" value="${esc(years[k])}" aria-label="Lease option ${k + 1} years" /></td><td><input type="number" min="0" inputmode="numeric" data-tier="${k}" data-part="roi" value="${esc(t.roi ?? '')}" aria-label="Lease option ${k + 1} return" /></td></tr>`).join('')}
+            </tbody></table></div></div>
+        </section>
+
+        <div class="group-title"><h2>Units</h2><button type="button" class="btn btn-line btn-sm" data-action="add" data-list="investment.spaces">Add a unit type</button></div>
+        ${spaces.map((s, i) => {
+          const [lo, hi] = rentParts(s.rent);
+          return card('investment.spaces', i, spaces.length,
+            `${s.image ? `<img class="thumb" src="${esc(src(s.image))}" alt="" />` : '<span class="thumb"></span>'}
+             <span><span class="t" data-mirror-of="investment.spaces.${i}.name">${esc(s.name || 'Untitled unit')}</span><span class="m">${plural(+s.units || 0, 'unit')} available · rent ${esc(s.rent || 'not set')}</span></span>`,
+            `<div class="row">${field('Unit name', `investment.spaces.${i}.name`, { mirror: true, hint: 'e.g. Mini Flat (1 Bedroom)' })}${field('Units available', `investment.spaces.${i}.units`, { type: 'number', hint: 'Set to 0 when sold out.' })}</div>
+             <div class="field"><span class="lbl">Rent a year, per unit</span><div class="row">
+               <div class="money"><input type="number" min="0" step="0.1" inputmode="decimal" data-rent="${i}" data-part="lo" value="${esc(lo)}" aria-label="Rent from" /></div>
+               <div class="money"><input type="number" min="0" step="0.1" inputmode="decimal" data-rent="${i}" data-part="hi" value="${esc(hi)}" aria-label="Rent to" /></div>
+             </div><span class="hint">From and to. Use the same number twice for a fixed rent.</span></div>
+             <div class="field"><span class="lbl">Lease prices, per unit</span><div class="scroll"><table class="price-grid">
+               <thead><tr><th>Lease</th>${PLANS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
+               <tbody>${years.map((y, t) => `<tr><th>${y} years</th>${PLANS.map((p, pi) => `<td><div class="money"><input type="number" min="0" step="0.5" inputmode="decimal" data-price="${i},${t},${pi}" value="${esc(priceCell(s, t, pi))}" aria-label="${y} years, ${p}" /></div></td>`).join('')}</tr>`).join('')}</tbody>
+             </table></div></div>
+             ${singlePhoto('Flyer for this unit', `investment.spaces.${i}.image`, s.name || 'unit', true)}`,
+            'Delete this unit type');
+        }).join('')}
+
+        <div class="group-title"><h2>Flyers</h2><button type="button" class="btn btn-line btn-sm" data-action="add" data-list="investment.flyers">Add a flyer</button></div>
+        ${flyers.map((f, i) => card('investment.flyers', i, flyers.length,
+          `${f.image ? `<img class="thumb" src="${esc(src(f.image))}" alt="" />` : '<span class="thumb"></span>'}
+           <span><span class="t" data-mirror-of="investment.flyers.${i}.title">${esc(f.title || 'Untitled flyer')}</span><span class="m">${f.visible === false ? 'Hidden from the website' : 'Shown on the website'}</span></span>`,
+          `${field('Title', `investment.flyers.${i}.title`, { mirror: true })}
+           ${field('Short description', `investment.flyers.${i}.description`, { rows: 2 })}
+           ${singlePhoto('Flyer image', `investment.flyers.${i}.image`, f.title || 'flyer', true)}
+           <div class="field"><label class="check"><input type="checkbox" data-k="investment.flyers.${i}.visible" data-t="bool"${f.visible !== false ? ' checked' : ''} /> Show this flyer on the website</label></div>`,
+          'Delete this flyer')).join('') || '<p class="empty">No flyers yet.</p>'}`;
+    },
+
+    team() {
+      const list = data.team.members ||= [];
+      const group = (dept, title) => {
+        const idx = list.map((m, i) => [m, i]).filter(([m]) => (m.department === 'board') === (dept === 'board'));
+        return `<div class="group-title"><h2>${title}</h2><button type="button" class="btn btn-line btn-sm" data-action="add-member" data-dept="${dept}">Add a person</button></div>
+          ${idx.map(([mem, i], pos) => `
+            <details class="card" data-list="team.members" data-i="${i}"${open['team.members'] === i ? ' open' : ''}>
+              <summary>${mem.photo ? `<img class="thumb" src="${esc(src(mem.photo))}" alt="" />` : `<span class="mono">${esc(initials(mem))}</span>`}
+                <span><span class="t" data-mirror-of="team.members.${i}.name">${esc(mem.name || 'New person')}</span><span class="m">${esc(mem.role || 'No role yet')}</span></span>
+                <span class="ctrl">
+                  <button type="button" class="icon-btn" data-action="member-move" data-i="${i}" data-d="-1" aria-label="Move up"${pos === 0 ? ' disabled' : ''}>↑</button>
+                  <button type="button" class="icon-btn" data-action="member-move" data-i="${i}" data-d="1" aria-label="Move down"${pos === idx.length - 1 ? ' disabled' : ''}>↓</button>
+                  <span class="edit">Edit</span></span></summary>
+              <div class="card-body">
+                <div class="row">${field('Full name', `team.members.${i}.name`, { mirror: true, hint: 'Include titles, e.g. Engr. or Arc.' })}${field('Role', `team.members.${i}.role`)}</div>
+                <div class="row"><div class="field"><label for="dept-${i}">Group</label><select id="dept-${i}" data-k="team.members.${i}.department" data-rerender>
+                  <option value="board"${mem.department === 'board' ? ' selected' : ''}>Board of directors</option>
+                  <option value="operations"${mem.department !== 'board' ? ' selected' : ''}>Operations team</option></select></div>
+                  ${field('Qualifications', `team.members.${i}.qualifications`, { hint: 'Optional, e.g. B.Arch, MNIA' })}</div>
+                ${field('Short bio', `team.members.${i}.bio`, { rows: 3, hint: 'Optional. Shown for directors.' })}
+                ${singlePhoto('Photo (optional)', `team.members.${i}.photo`, mem.name || 'team')}
+                <div class="card-foot"><button type="button" class="btn btn-danger btn-sm" data-action="delete" data-list="team.members" data-i="${i}">Remove this person</button></div>
+              </div>
+            </details>`).join('') || '<p class="empty">Nobody in this group yet.</p>'}`;
+      };
+      return `<div class="head"><div><h1>Team</h1><p>Shown on the About page, in this order.</p></div></div>
+        ${group('board', 'Board of directors')}${group('operations', 'Operations team')}`;
+    },
+
+    pages() {
+      const svc = data.services;
+      svc.services ||= []; svc.lifecycle ||= [];
+      return `
+        <div class="head"><div><h1>Page text</h1><p>Headlines and paragraphs on the website pages.</p></div></div>
+        <section class="panel"><h2>Home page</h2>
+          ${field('Main headline', 'home.hero_headline', { hint: 'The large words over the photo at the top.' })}
+          ${field('Introduction', 'home.hero_subtext', { rows: 3 })}
+        </section>
+        <section class="panel"><h2>About page</h2>
+          ${field('Paragraph 1', 'about.story_p1', { rows: 3 })}
+          ${field('Paragraph 2', 'about.story_p2', { rows: 3 })}
+          ${field('Paragraph 3', 'about.story_p3', { rows: 4 })}
+        </section>
+        <section class="panel"><h2>Services page</h2>
+          <div class="row">${field('Page title', 'services.page_title')}${field('Services heading', 'services.section_title')}</div>
+          <div class="row">${field('Page introduction', 'services.page_intro', { rows: 2 })}${field('Services introduction', 'services.section_intro', { rows: 2 })}</div>
+        </section>
+        <div class="group-title"><h2>Services</h2><button type="button" class="btn btn-line btn-sm" data-action="add" data-list="services.services">Add a service</button></div>
+        ${svc.services.map((s, i) => card('services.services', i, svc.services.length,
+          `<span class="mono">${i + 1}</span><span><span class="t" data-mirror-of="services.services.${i}.title">${esc(s.title || 'New service')}</span><span class="m">${plural((s.items || []).length, 'point')}</span></span>`,
+          `${field('Service name', `services.services.${i}.title`, { mirror: true })}
+           <div class="field"><label for="items-${i}">What it includes <span class="hint">One point per line.</span></label><textarea id="items-${i}" class="tall" data-k="services.services.${i}.items" data-t="lines">${esc((s.items || []).join('\n'))}</textarea></div>`,
+          'Delete this service')).join('')}
+        <section class="panel"><h2>Project stages</h2><p class="muted">Shown on the Home and Services pages.</p>
+          <div class="row">${field('Heading', 'services.methodology_title')}${field('Introduction', 'services.methodology_intro', { rows: 2 })}</div>
+        </section>
+        <div class="group-title"><h2>Stages</h2><button type="button" class="btn btn-line btn-sm" data-action="add" data-list="services.lifecycle">Add a stage</button></div>
+        ${svc.lifecycle.map((s, i) => card('services.lifecycle', i, svc.lifecycle.length,
+          `<span class="mono">${i + 1}</span><span><span class="t" data-mirror-of="services.lifecycle.${i}.title">${esc(s.title || 'New stage')}</span><span class="m">${esc((s.description || '').slice(0, 80))}</span></span>`,
+          `${field('Stage name', `services.lifecycle.${i}.title`, { mirror: true })}${field('Description', `services.lifecycle.${i}.description`, { rows: 3 })}`,
+          'Delete this stage')).join('')}`;
+    },
+
+    company() {
+      return `
+        <div class="head"><div><h1>Contact and bank details</h1><p>Shown in the footer of every page and on the Contact page.</p></div></div>
+        <section class="panel"><h2>Contact</h2>
+          <div class="row">${field('Phone number', 'company.phone', { type: 'tel', hint: 'Also used for the WhatsApp button.' })}${field('Email address', 'company.email', { type: 'email' })}</div>
+          ${field('Office address', 'company.address', { rows: 3, hint: 'Each line here becomes a line on the website.' })}
+        </section>
+        <section class="panel"><h2>Company</h2>
+          <div class="row">${field('Company name', 'company.name')}${field('CAC registration number', 'company.rc', { hint: 'e.g. RC 1492175' })}</div>
+        </section>
+        <section class="panel"><h2>Bank accounts</h2><p class="muted">Check these carefully before publishing. Clients may pay into them.</p>
+          <div class="row">${field('FCMB account number', 'company.fcmb', { hint: 'First City Monument Bank' })}${field('GTBank account number', 'company.gtb', { hint: 'Guaranty Trust Bank' })}</div>
+        </section>`;
+    },
+
+    enquiries() {
+      const head = `<div class="head"><div><h1>Enquiries</h1><p>Sent from the Contact page and the investment reservation form. Mark each one as handled once you have replied.</p></div>
+        <button type="button" class="btn btn-line" data-action="refresh-enq">Refresh</button></div>`;
+      if (!session.enquiries) return head + '<p class="empty">Enquiries are not connected yet. Ask your web developer to add the Netlify token. Until then, enquiries arrive by email from Netlify.</p>';
+      if (!enquiries) return head + '<p class="empty">Loading enquiries…</p>';
+      const done = doneSet();
+      const shown = enquiries.filter(e => enqFilter === 'all' || !done.has(e.id));
+      const nNew = enquiries.filter(e => !done.has(e.id)).length;
+      return head + `
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" class="chip" data-action="enq-filter" data-f="new" aria-pressed="${enqFilter === 'new'}">New (${nNew})</button>
+          <button type="button" class="chip" data-action="enq-filter" data-f="all" aria-pressed="${enqFilter === 'all'}">All (${enquiries.length})</button>
+        </div>
+        ${shown.map(enqCard).join('') || `<p class="empty">${enqFilter === 'new' ? 'No new enquiries. Well done.' : 'No enquiries yet.'}</p>`}`;
+    }
+  };
+
+  // ── Enquiries ──
+  const doneSet = () => { try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]')); } catch { return new Set(); } };
+  const intl = (p) => String(p || '').replace(/[^\d+]/g, '').replace(/^0/, '+234');
+
+  function enqCard(e) {
+    const d = e.data || {};
+    const name = d.name || d.fullname || 'No name given';
+    const isRes = e.form === 'investment-reservation';
+    const facts = isRes
+      ? [['Unit', d.space_interest], ['Lease', d.lease_term], ['Phone', d.phone], ['Email', d.email]]
+      : [['Service', d.service], ['Budget', d.budget], ['Site', d.location], ['Phone', d.phone], ['Email', d.email]];
+    const done = doneSet().has(e.id);
+    const tel = intl(d.phone);
+    return `<article class="enq${done ? ' done' : ''}">
+      <div class="enq-top"><h3>${esc(name)}</h3><span class="muted small">${isRes ? 'Investment reservation' : 'Project enquiry'} · ${esc(new Date(e.date).toLocaleString())}</span></div>
+      <dl>${facts.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${d.message ? `<p class="msg">${esc(d.message)}</p>` : ''}
+      <div class="acts">
+        ${tel ? `<a class="btn btn-primary btn-sm" href="tel:${esc(tel)}">Call</a><a class="btn btn-line btn-sm" href="https://wa.me/${esc(tel.replace('+', ''))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+        ${d.email ? `<a class="btn btn-line btn-sm" href="mailto:${esc(d.email)}?subject=${encodeURIComponent('Your enquiry to Havilah Image Developments')}">Email</a>` : ''}
+        <button type="button" class="btn btn-line btn-sm" data-action="enq-done" data-id="${esc(e.id)}">${done ? 'Mark as new' : 'Mark as handled'}</button>
+        <button type="button" class="link-btn" data-action="enq-delete" data-id="${esc(e.id)}">Delete (spam)</button>
+      </div></article>`;
+  }
+
+  async function loadEnquiries(quiet = false) {
+    if (!session.enquiries) return;
+    try {
+      const r = await api('/enquiries');
+      enquiries = r.enquiries || [];
+      const n = enquiries.filter(e => !doneSet().has(e.id)).length;
+      $('#enq-count').textContent = n;
+      $('#enq-count').hidden = !n;
+      if (view === 'enquiries' || view === 'start') render();
+    } catch (err) {
+      if (!quiet) toast(err.message, true);
+    }
+  }
+
+  // ── Helpers for lists ──
+  const TEMPLATES = {
+    'projects.projects': () => ({ title: '', status: 'ongoing', category: ['residential'], location: '', year: '', description: '', images: [] }),
+    'investment.spaces': () => ({ name: '', image: '', units: 1, rent: '', prices: ['', '', ''], years: '16 – 20 Years' }),
+    'investment.flyers': () => ({ title: '', description: '', image: '', featured: false, visible: true }),
+    'services.services': () => ({ title: '', items: [] }),
+    'services.lifecycle': () => ({ title: '', description: '' })
+  };
+  const initials = (mem) => mem.initials || String(mem.name || '?').replace(/^(Arc|Engr|Mrs|Mr|Miss|Ms|Dr|Q\.S|Builder)\.?\s+/i, '').split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase();
+
+  function normaliseTeam() {
+    const list = data.team.members || [];
+    let b = 0, o = 0;
+    list.forEach(mem => { mem.order = mem.department === 'board' ? ++b : ++o; });
+  }
+
+  function itemName(list, i) {
+    const it = getPath(list)[i] || {};
+    return it.title || it.name || 'this item';
+  }
+
+  // ── Events ──
+  const view$ = $('#view');
+
+  view$.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.dataset.k) {
+      let v = el.value;
+      if (el.dataset.t === 'num') v = v === '' ? '' : +v;
+      if (el.dataset.t === 'lines') v = v.split('\n').map(s => s.trim()).filter(Boolean);
+      if (el.dataset.t === 'bool') v = el.checked;
+      if (el.type === 'radio' && !el.checked) return;
+      setPath(el.dataset.k, v);
+      if (/^team\.members\.\d+\.name$/.test(el.dataset.k)) delete getPath(el.dataset.k.replace(/\.name$/, '')).initials;
+      if (el.hasAttribute('data-mirror')) document.querySelectorAll(`[data-mirror-of="${el.dataset.k}"]`).forEach(s => { s.textContent = v || 'Untitled'; });
+      if (el.hasAttribute('data-rerender')) { normaliseTeam(); render(); }
+    } else if (el.dataset.cat) {
+      const p = data.projects.projects[+el.dataset.cat];
+      p.category = CATS.filter(c => view$.querySelector(`[data-cat="${el.dataset.cat}"][value="${c}"]`).checked);
+    } else if (el.dataset.rent) {
+      const s = data.investment.spaces[+el.dataset.rent];
+      const lo = num(view$.querySelector(`[data-rent="${el.dataset.rent}"][data-part="lo"]`).value);
+      const hi = num(view$.querySelector(`[data-rent="${el.dataset.rent}"][data-part="hi"]`).value);
+      s.rent = rentString(lo, hi);
+    } else if (el.dataset.price) {
+      const [i, t] = el.dataset.price.split(',').map(Number);
+      const s = data.investment.spaces[i];
+      s.prices ||= [];
+      while (s.prices.length < tierYears().length) s.prices.push('');
+      const cells = PLANS.map((_, p) => num(view$.querySelector(`[data-price="${i},${t},${p}"]`).value));
+      s.prices[t] = cells.every(c => c === '') ? '' : cells.map(m).join(' / ');
+    } else if (el.dataset.tier) {
+      const t = data.investment.tiers[+el.dataset.tier];
+      if (el.dataset.part === 'years') t.label = el.value ? `${parseInt(el.value, 10)}-Year Lease` : '';
+      else t.roi = el.value === '' ? '' : +el.value;
+    } else return;
+    touched();
   });
-}
+  view$.addEventListener('change', (e) => { if (e.target.dataset.tier && e.target.dataset.part === 'years') render(); });
 
-// ── DASHBOARD CONTROLLER ──
-async function initDashboard() {
-  await refreshOverview();
-}
+  view$.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (!d.matches?.('details.card')) return;
+    if (d.open) open[d.dataset.list] = +d.dataset.i;
+    else if (open[d.dataset.list] === +d.dataset.i) delete open[d.dataset.list];
+  }, true);
 
-async function refreshTabContent(tab) {
-  switch (tab) {
-    case 'overview':
-      await refreshOverview();
-      break;
-    case 'projects':
-      await loadProjectsTab();
-      break;
-    case 'investment':
-      await loadInvestmentTab();
-      break;
-    case 'team':
-      await loadTeamTab();
-      break;
-    case 'company':
-      await loadCompanyTab();
-      break;
-    case 'inquiries':
-      loadInquiriesTab();
-      break;
-    case 'security':
-      await loadSecurityTab();
-      break;
-  }
-}
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) { e.preventDefault(); go(nav.dataset.nav); return; }
+    const b = e.target.closest('[data-action]');
+    if (!b) return;
+    const a = b.dataset.action, list = b.dataset.list, i = +b.dataset.i;
+    if (b.closest('summary')) e.preventDefault();
 
-// ── 1. OVERVIEW TAB ──
-async function refreshOverview() {
-  if (!window.HavilahDataStore) return;
-
-  const [projectsData, investData, teamData, inquiries] = await Promise.all([
-    window.HavilahDataStore.getCollection('projects'),
-    window.HavilahDataStore.getCollection('investment'),
-    window.HavilahDataStore.getCollection('team'),
-    window.HavilahDataStore.getInquiries()
-  ]);
-
-  const projects = projectsData?.projects || [];
-  const ongoingCount = projects.filter(p => p.status === 'ongoing').length;
-  const spaces = investData?.spaces || [];
-  const totalUnits = spaces.reduce((acc, s) => acc + (parseInt(s.units, 10) || 0), 0);
-
-  const kpiProjects = document.getElementById('kpi-total-projects');
-  const kpiOngoing = document.getElementById('kpi-ongoing-projects');
-  const kpiUnits = document.getElementById('kpi-active-spaces');
-  const kpiInquiries = document.getElementById('kpi-total-inquiries');
-
-  if (kpiProjects) kpiProjects.textContent = projects.length;
-  if (kpiOngoing) kpiOngoing.textContent = ongoingCount;
-  if (kpiUnits) kpiUnits.textContent = totalUnits;
-  if (kpiInquiries) kpiInquiries.textContent = inquiries.length;
-
-  // Inquiries count badge on sidebar
-  const inqBadge = document.getElementById('sidebar-inquiries-badge');
-  if (inqBadge) {
-    const unread = inquiries.filter(i => i.status === 'new').length;
-    inqBadge.textContent = unread || inquiries.length;
-    inqBadge.style.display = inquiries.length ? 'inline-block' : 'none';
-  }
-
-  // Recent Inquiries Mini Table
-  const miniInq = document.getElementById('overview-recent-inquiries');
-  if (miniInq) {
-    if (!inquiries.length) {
-      miniInq.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--admin-text-dim); padding:2rem;">No consultation requests received yet.</td></tr>`;
-    } else {
-      miniInq.innerHTML = inquiries.slice(0, 5).map(inq => `
-        <tr>
-          <td><strong>${escapeHtml(inq.name)}</strong></td>
-          <td>${escapeHtml(inq.service || inq.space_interest || 'General')}</td>
-          <td><a href="tel:${escapeHtml(inq.phone)}" style="color:var(--admin-primary);">${escapeHtml(inq.phone)}</a></td>
-          <td><span class="status-tag status-${inq.status === 'new' ? 'ongoing' : 'completed'}">${inq.status.toUpperCase()}</span></td>
-        </tr>
-      `).join('');
+    if (a === 'publish') return publish();
+    if (a === 'discard') return discard();
+    if (a === 'logout') {
+      api('/logout', { method: 'POST' }).catch(() => {}).finally(() => showLogin(changed().length ? 'Signed out. Your unpublished changes are kept in this browser.' : 'Signed out.'));
+      return;
     }
-  }
-}
-
-// ── 2. PROJECTS TAB ──
-let cachedProjects = [];
-
-async function loadProjectsTab() {
-  const data = await window.HavilahDataStore.getCollection('projects');
-  cachedProjects = data?.projects || [];
-  renderProjectsList(cachedProjects);
-
-  // Search input handler
-  const searchInput = document.getElementById('projects-search-input');
-  if (searchInput) {
-    searchInput.oninput = () => {
-      const q = searchInput.value.toLowerCase();
-      const filtered = cachedProjects.filter(p => 
-        (p.title || '').toLowerCase().includes(q) ||
-        (p.location || '').toLowerCase().includes(q) ||
-        (p.description || '').toLowerCase().includes(q)
-      );
-      renderProjectsList(filtered);
-    };
-  }
-}
-
-function renderProjectsList(projects) {
-  const container = document.getElementById('admin-projects-grid');
-  if (!container) return;
-
-  if (!projects.length) {
-    container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:3rem; color:var(--admin-text-muted);">No projects found. Click "+ Add New Project" to create one.</div>`;
-    return;
-  }
-
-  container.innerHTML = projects.map((proj, idx) => {
-    const images = proj.images || [];
-    const rawImg = images.length ? images[0] : 'assets/images/project-banner.jpeg';
-    let mainImg = rawImg;
-    if (!rawImg.startsWith('http') && !rawImg.startsWith('data:')) {
-      if (rawImg.startsWith('/')) mainImg = '..' + rawImg;
-      else mainImg = '../' + rawImg;
+    if (a === 'add') {
+      const arr = getPath(list);
+      const top = list === 'projects.projects';
+      top ? arr.unshift(TEMPLATES[list]()) : arr.push(TEMPLATES[list]());
+      open[list] = top ? 0 : arr.length - 1;
+      touched(); render();
+      const card = view$.querySelector(`details[data-list="${list}"][data-i="${open[list]}"]`);
+      card?.scrollIntoView({ block: 'center' });
+      card?.querySelector('input,textarea')?.focus();
+      return;
     }
-    const statusTag = proj.status === 'completed' ? 'Completed' : 'Ongoing';
-    const statusClass = proj.status === 'completed' ? 'status-completed' : 'status-ongoing';
-
-    return `
-      <div class="admin-item-card">
-        <img src="${mainImg}" alt="${escapeHtml(proj.title)}" class="admin-item-img" />
-        <div class="admin-item-body">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
-            <span class="status-tag ${statusClass}">${statusTag}</span>
-            <span style="font-size:0.75rem; color:var(--admin-text-dim);">${escapeHtml((proj.category || []).join(', '))}</span>
-          </div>
-          <h4 class="admin-item-title">${escapeHtml(proj.title)}</h4>
-          <div class="admin-item-meta">📍 ${escapeHtml(proj.location || 'Nigeria')} · 📅 ${escapeHtml(proj.year || '')}</div>
-          <p style="font-size:0.85rem; color:var(--admin-text-muted); line-height:1.5; margin-bottom:1rem; flex-grow:1;">
-            ${escapeHtml((proj.description || '').substring(0, 100))}...
-          </p>
-          <div class="admin-item-actions">
-            <button class="btn-admin btn-admin-outline btn-admin-sm" onclick="openProjectModal(${idx})">✏️ Edit</button>
-            <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteProject(${idx})">🗑️ Delete</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function openProjectModal(idx = null) {
-  editingProjectId = idx;
-  const modal = document.getElementById('project-modal');
-  const titleInput = document.getElementById('proj-form-title');
-  const statusSelect = document.getElementById('proj-form-status');
-  const catInput = document.getElementById('proj-form-category');
-  const locInput = document.getElementById('proj-form-location');
-  const yearInput = document.getElementById('proj-form-year');
-  const descInput = document.getElementById('proj-form-desc');
-  const imgInput = document.getElementById('proj-form-image-path');
-  const modalHeading = document.getElementById('project-modal-heading');
-
-  if (idx !== null && cachedProjects[idx]) {
-    const p = cachedProjects[idx];
-    if (modalHeading) modalHeading.textContent = 'Edit Project: ' + p.title;
-    titleInput.value = p.title || '';
-    statusSelect.value = p.status || 'completed';
-    catInput.value = (p.category || []).join(', ');
-    locInput.value = p.location || '';
-    yearInput.value = p.year || '';
-    descInput.value = p.description || '';
-    imgInput.value = (p.images || []).join(', ');
-  } else {
-    if (modalHeading) modalHeading.textContent = 'Add New Project';
-    titleInput.value = '';
-    statusSelect.value = 'completed';
-    catInput.value = 'Residential';
-    locInput.value = 'Lagos, Nigeria';
-    yearInput.value = '2026';
-    descInput.value = '';
-    imgInput.value = 'assets/images/project-banner.jpeg';
-  }
-
-  modal?.classList.add('active');
-}
-
-function closeProjectModal() {
-  document.getElementById('project-modal')?.classList.remove('active');
-}
-
-async function saveProjectForm() {
-  const title = document.getElementById('proj-form-title').value.trim();
-  if (!title) {
-    showToast('Project title is required', 'error');
-    return;
-  }
-
-  const status = document.getElementById('proj-form-status').value;
-  const category = document.getElementById('proj-form-category').value.split(',').map(s => s.trim()).filter(Boolean);
-  const location = document.getElementById('proj-form-location').value.trim();
-  const year = document.getElementById('proj-form-year').value.trim();
-  const description = document.getElementById('proj-form-desc').value.trim();
-  const images = document.getElementById('proj-form-image-path').value.split(',').map(s => s.trim()).filter(Boolean);
-
-  const projData = {
-    title,
-    status,
-    category,
-    location,
-    year,
-    description,
-    images: images.length ? images : ['assets/images/project-banner.jpeg']
-  };
-
-  if (editingProjectId !== null) {
-    cachedProjects[editingProjectId] = projData;
-  } else {
-    cachedProjects.unshift(projData);
-  }
-
-  const fullData = await window.HavilahDataStore.getCollection('projects') || { projects: [] };
-  fullData.projects = cachedProjects;
-  window.HavilahDataStore.saveCollection('projects', fullData);
-
-  closeProjectModal();
-  renderProjectsList(cachedProjects);
-  showToast('Project saved successfully!', 'success');
-}
-
-async function deleteProject(idx) {
-  if (!confirm(`Are you sure you want to delete "${cachedProjects[idx]?.title}"?`)) return;
-
-  cachedProjects.splice(idx, 1);
-  const fullData = await window.HavilahDataStore.getCollection('projects') || { projects: [] };
-  fullData.projects = cachedProjects;
-  window.HavilahDataStore.saveCollection('projects', fullData);
-
-  renderProjectsList(cachedProjects);
-  showToast('Project deleted', 'success');
-}
-
-// ── 3. INVESTMENT TAB ──
-let cachedInvestData = null;
-
-async function loadInvestmentTab() {
-  cachedInvestData = await window.HavilahDataStore.getCollection('investment') || { spaces: [], flyers: [], roi_percent: 18 };
-
-  // Fill Global Settings
-  const roiInput = document.getElementById('invest-roi-percent');
-  const windowInput = document.getElementById('invest-window-months');
-  const returnInput = document.getElementById('invest-total-return');
-
-  if (roiInput) roiInput.value = cachedInvestData.roi_percent || 18;
-  if (windowInput) windowInput.value = cachedInvestData.window_months || 3;
-  if (returnInput) returnInput.value = cachedInvestData.total_return || 'Over 200%';
-
-  renderInvestmentSpaces(cachedInvestData.spaces || []);
-}
-
-function renderInvestmentSpaces(spaces) {
-  const container = document.getElementById('admin-spaces-list');
-  if (!container) return;
-
-  container.innerHTML = spaces.map((space, idx) => `
-    <div class="stat-kpi-card" style="justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
-      <div>
-        <h4 style="font-size:1.15rem; color:var(--admin-text-main); margin-bottom:0.25rem;">${escapeHtml(space.name)}</h4>
-        <div style="font-size:0.85rem; color:var(--admin-primary); margin-bottom:0.4rem;">
-          ${space.units || 1} Units Available · Annual Rent: ${escapeHtml(space.rent || '')}
-        </div>
-        <div style="font-size:0.8rem; color:var(--admin-text-muted);">
-          Prices: ${(space.prices || []).join(' | ')}
-        </div>
-      </div>
-      <div style="display:flex; gap:0.5rem;">
-        <button class="btn-admin btn-admin-outline btn-admin-sm" onclick="openSpaceModal(${idx})">✏️ Edit</button>
-        <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteSpace(${idx})">🗑️</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-async function saveGlobalInvestmentSettings() {
-  if (!cachedInvestData) return;
-  cachedInvestData.roi_percent = parseInt(document.getElementById('invest-roi-percent').value, 10) || 18;
-  cachedInvestData.window_months = parseInt(document.getElementById('invest-window-months').value, 10) || 3;
-  cachedInvestData.total_return = document.getElementById('invest-total-return').value.trim() || 'Over 200%';
-
-  window.HavilahDataStore.saveCollection('investment', cachedInvestData);
-  showToast('Investment settings updated!', 'success');
-}
-
-function openSpaceModal(idx = null) {
-  editingSpaceIdx = idx;
-  const modal = document.getElementById('space-modal');
-  const nameInp = document.getElementById('space-form-name');
-  const unitsInp = document.getElementById('space-form-units');
-  const rentInp = document.getElementById('space-form-rent');
-  const pricesInp = document.getElementById('space-form-prices');
-  const imgInp = document.getElementById('space-form-image');
-
-  if (idx !== null && cachedInvestData.spaces[idx]) {
-    const s = cachedInvestData.spaces[idx];
-    nameInp.value = s.name || '';
-    unitsInp.value = s.units || 1;
-    rentInp.value = s.rent || '';
-    pricesInp.value = (s.prices || []).join('\n');
-    imgInp.value = s.image || '';
-  } else {
-    nameInp.value = '';
-    unitsInp.value = 1;
-    rentInp.value = '₦2.5m – ₦3.0m';
-    pricesInp.value = '₦30m / ₦33m / ₦36m\n₦38m / ₦41m / ₦44m\n₦45m / ₦48m / ₦51m';
-    imgInp.value = 'assets/images/miniflat.jpeg';
-  }
-
-  modal?.classList.add('active');
-}
-
-function closeSpaceModal() {
-  document.getElementById('space-modal')?.classList.remove('active');
-}
-
-function saveSpaceForm() {
-  const name = document.getElementById('space-form-name').value.trim();
-  if (!name) {
-    showToast('Space name is required', 'error');
-    return;
-  }
-
-  const spaceObj = {
-    name,
-    units: parseInt(document.getElementById('space-form-units').value, 10) || 1,
-    rent: document.getElementById('space-form-rent').value.trim(),
-    prices: document.getElementById('space-form-prices').value.split('\n').map(s => s.trim()).filter(Boolean),
-    image: document.getElementById('space-form-image').value.trim() || 'assets/images/miniflat.jpeg',
-    years: '16 – 20 Years'
-  };
-
-  if (!cachedInvestData.spaces) cachedInvestData.spaces = [];
-
-  if (editingSpaceIdx !== null) {
-    cachedInvestData.spaces[editingSpaceIdx] = spaceObj;
-  } else {
-    cachedInvestData.spaces.push(spaceObj);
-  }
-
-  window.HavilahDataStore.saveCollection('investment', cachedInvestData);
-  closeSpaceModal();
-  renderInvestmentSpaces(cachedInvestData.spaces);
-  showToast('Space unit saved successfully!', 'success');
-}
-
-function deleteSpace(idx) {
-  if (!confirm(`Delete space "${cachedInvestData.spaces[idx]?.name}"?`)) return;
-  cachedInvestData.spaces.splice(idx, 1);
-  window.HavilahDataStore.saveCollection('investment', cachedInvestData);
-  renderInvestmentSpaces(cachedInvestData.spaces);
-  showToast('Space deleted', 'success');
-}
-
-// ── 4. TEAM TAB ──
-let cachedTeamData = null;
-
-async function loadTeamTab() {
-  cachedTeamData = await window.HavilahDataStore.getCollection('team') || { members: [] };
-  renderTeamList(cachedTeamData.members || []);
-}
-
-function renderTeamList(members) {
-  const container = document.getElementById('admin-team-list');
-  if (!container) return;
-
-  container.innerHTML = members.map((m, idx) => `
-    <div class="stat-kpi-card" style="justify-content:space-between; margin-bottom:1rem;">
-      <div style="display:flex; gap:1rem; align-items:center;">
-        <div style="width:48px; height:48px; border-radius:50%; background:var(--admin-emerald); color:white; display:flex; align-items:center; justify-content:center; font-weight:700;">
-          ${m.initials || m.name[0]}
-        </div>
-        <div>
-          <h4 style="font-size:1.05rem; color:var(--admin-text-main); margin-bottom:0.2rem;">${escapeHtml(m.name)}</h4>
-          <span style="font-size:0.8rem; color:var(--admin-primary);">${escapeHtml(m.role)} (${m.department === 'board' ? 'Board' : 'Operations'})</span>
-        </div>
-      </div>
-      <div style="display:flex; gap:0.5rem;">
-        <button class="btn-admin btn-admin-outline btn-admin-sm" onclick="openTeamModal(${idx})">✏️ Edit</button>
-        <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteTeamMember(${idx})">🗑️</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function openTeamModal(idx = null) {
-  editingMemberIdx = idx;
-  const modal = document.getElementById('team-modal');
-  const nameInp = document.getElementById('team-form-name');
-  const roleInp = document.getElementById('team-form-role');
-  const deptInp = document.getElementById('team-form-dept');
-  const qualInp = document.getElementById('team-form-qual');
-  const bioInp = document.getElementById('team-form-bio');
-
-  if (idx !== null && cachedTeamData.members[idx]) {
-    const m = cachedTeamData.members[idx];
-    nameInp.value = m.name || '';
-    roleInp.value = m.role || '';
-    deptInp.value = m.department || 'board';
-    qualInp.value = m.qualifications || '';
-    bioInp.value = m.bio || '';
-  } else {
-    nameInp.value = '';
-    roleInp.value = 'Director';
-    deptInp.value = 'board';
-    qualInp.value = '';
-    bioInp.value = '';
-  }
-
-  modal?.classList.add('active');
-}
-
-function closeTeamModal() {
-  document.getElementById('team-modal')?.classList.remove('active');
-}
-
-function saveTeamMemberForm() {
-  const name = document.getElementById('team-form-name').value.trim();
-  if (!name) {
-    showToast('Name is required', 'error');
-    return;
-  }
-
-  const member = {
-    name,
-    role: document.getElementById('team-form-role').value.trim(),
-    department: document.getElementById('team-form-dept').value,
-    qualifications: document.getElementById('team-form-qual').value.trim(),
-    bio: document.getElementById('team-form-bio').value.trim(),
-    initials: name.split(' ').map(n => n[0]).slice(0, 2).join('')
-  };
-
-  if (!cachedTeamData.members) cachedTeamData.members = [];
-
-  if (editingMemberIdx !== null) {
-    cachedTeamData.members[editingMemberIdx] = member;
-  } else {
-    cachedTeamData.members.push(member);
-  }
-
-  window.HavilahDataStore.saveCollection('team', cachedTeamData);
-  closeTeamModal();
-  renderTeamList(cachedTeamData.members);
-  showToast('Team member saved!', 'success');
-}
-
-function deleteTeamMember(idx) {
-  if (!confirm(`Remove ${cachedTeamData.members[idx]?.name}?`)) return;
-  cachedTeamData.members.splice(idx, 1);
-  window.HavilahDataStore.saveCollection('team', cachedTeamData);
-  renderTeamList(cachedTeamData.members);
-  showToast('Team member removed', 'success');
-}
-
-// ── 5. COMPANY INFO & BANKING TAB ──
-async function loadCompanyTab() {
-  const comp = await window.HavilahDataStore.getCollection('company') || {};
-
-  document.getElementById('comp-name').value = comp.name || '';
-  document.getElementById('comp-tagline').value = comp.tagline || '';
-  document.getElementById('comp-phone').value = comp.phone || '';
-  document.getElementById('comp-email').value = comp.email || '';
-  document.getElementById('comp-rc').value = comp.rc || 'RC 1492175';
-  document.getElementById('comp-address').value = comp.address || '';
-  document.getElementById('comp-fcmb').value = comp.fcmb || '';
-  document.getElementById('comp-gtb').value = comp.gtb || '';
-}
-
-function saveCompanySettings() {
-  const data = {
-    name: document.getElementById('comp-name').value.trim(),
-    tagline: document.getElementById('comp-tagline').value.trim(),
-    phone: document.getElementById('comp-phone').value.trim(),
-    email: document.getElementById('comp-email').value.trim(),
-    rc: document.getElementById('comp-rc').value.trim(),
-    address: document.getElementById('comp-address').value.trim(),
-    fcmb: document.getElementById('comp-fcmb').value.trim(),
-    gtb: document.getElementById('comp-gtb').value.trim()
-  };
-
-  window.HavilahDataStore.saveCollection('company', data);
-  showToast('Company & Banking info saved!', 'success');
-}
-
-// ── 6. INQUIRIES & LEADS TAB ──
-function loadInquiriesTab() {
-  const inquiries = window.HavilahDataStore.getInquiries();
-  const container = document.getElementById('admin-inquiries-table-body');
-  if (!container) return;
-
-  if (!inquiries.length) {
-    container.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:3rem; color:var(--admin-text-muted);">No inquiries logged yet. Test by submitting a form on the contact page.</td></tr>`;
-    return;
-  }
-
-  container.innerHTML = inquiries.map(inq => `
-    <tr>
-      <td><strong>${escapeHtml(inq.name)}</strong></td>
-      <td>
-        <div><a href="tel:${escapeHtml(inq.phone)}" style="color:var(--admin-primary);">${escapeHtml(inq.phone)}</a></div>
-        <div style="font-size:0.8rem; color:var(--admin-text-dim);">${escapeHtml(inq.email || '')}</div>
-      </td>
-      <td>${escapeHtml(inq.service || inq.space_interest || 'General')}</td>
-      <td>${escapeHtml((inq.message || '').substring(0, 80))}</td>
-      <td>
-        <select class="admin-select" style="padding:0.3rem 0.5rem; font-size:0.8rem;" onchange="changeLeadStatus('${inq.id}', this.value)">
-          <option value="new" ${inq.status === 'new' ? 'selected' : ''}>NEW</option>
-          <option value="contacted" ${inq.status === 'contacted' ? 'selected' : ''}>CONTACTED</option>
-          <option value="closed" ${inq.status === 'closed' ? 'selected' : ''}>CLOSED</option>
-        </select>
-      </td>
-      <td>
-        <div style="display:flex; gap:0.4rem;">
-          <a href="https://wa.me/${inq.phone ? inq.phone.replace(/[^0-9]/g, '') : ''}" target="_blank" class="btn-admin btn-admin-emerald btn-admin-sm" title="WhatsApp">💬</a>
-          <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="removeInquiry('${inq.id}')">🗑️</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function changeLeadStatus(id, status) {
-  window.HavilahDataStore.updateInquiryStatus(id, status);
-  showToast(`Lead status updated to ${status}`, 'success');
-}
-
-function removeInquiry(id) {
-  if (!confirm('Delete this inquiry record?')) return;
-  window.HavilahDataStore.deleteInquiry(id);
-  loadInquiriesTab();
-  showToast('Inquiry deleted', 'success');
-}
-
-// ── 7. ADMIN SECURITY & CREDENTIALS TAB ──
-async function loadSecurityTab() {
-  const emailDisplay = document.getElementById('sec-current-email-display');
-  const activeEmail = localStorage.getItem('havilah_auth_email') || DEFAULT_ADMIN_EMAIL;
-  if (emailDisplay) emailDisplay.textContent = activeEmail;
-}
-
-async function handlePasswordChange() {
-  const currentPw = document.getElementById('sec-current-pw').value;
-  const newPw = document.getElementById('sec-new-pw').value;
-  const confirmPw = document.getElementById('sec-confirm-pw').value;
-
-  if (!currentPw || !newPw || !confirmPw) {
-    showToast('Please fill in all password fields', 'error');
-    return;
-  }
-
-  const storedHash = localStorage.getItem('havilah_auth_pw_hash');
-  const currentHash = await hashPassword(currentPw);
-
-  if (currentHash !== storedHash) {
-    showToast('Current password does not match!', 'error');
-    document.getElementById('sec-current-pw').classList.add('shake');
-    setTimeout(() => document.getElementById('sec-current-pw').classList.remove('shake'), 400);
-    return;
-  }
-
-  if (newPw.length < 6) {
-    showToast('New password must be at least 6 characters long', 'error');
-    return;
-  }
-
-  if (newPw !== confirmPw) {
-    showToast('New password and confirmation do not match!', 'error');
-    return;
-  }
-
-  const newHash = await hashPassword(newPw);
-  localStorage.setItem('havilah_auth_pw_hash', newHash);
-
-  document.getElementById('sec-current-pw').value = '';
-  document.getElementById('sec-new-pw').value = '';
-  document.getElementById('sec-confirm-pw').value = '';
-
-  showToast('Password changed successfully!', 'success');
-}
-
-// ── UTILITIES ──
-const escapeHtml = (str) => String(str || '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-
-function showToast(message, type = 'info') {
-  let container = document.querySelector('.toast-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.className = 'toast-container';
-    document.body.appendChild(container);
-  }
-
-  const toast = document.createElement('div');
-  toast.className = `toast-msg ${type}`;
-  toast.innerHTML = `
-    <span>${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span>
-    <span>${escapeHtml(message)}</span>
-  `;
-
-  container.appendChild(toast);
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    setTimeout(() => toast.remove(), 300);
-  }, 3500);
+    if (a === 'add-member') {
+      const arr = data.team.members;
+      arr.push({ name: '', role: '', department: b.dataset.dept, qualifications: '', bio: '', order: 99 });
+      normaliseTeam();
+      open['team.members'] = arr.length - 1;
+      touched(); render();
+      view$.querySelector(`details[data-list="team.members"][data-i="${arr.length - 1}"]`)?.scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (a === 'up' || a === 'down') {
+      const arr = getPath(list), j = a === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      if (open[list] === i) open[list] = j; else if (open[list] === j) open[list] = i;
+      touched(); render();
+      return;
+    }
+    if (a === 'member-move') {
+      const arr = data.team.members, dept = arr[i].department === 'board';
+      const same = arr.map((mm, k) => k).filter(k => (arr[k].department === 'board') === dept);
+      const pos = same.indexOf(i), j = same[pos + +b.dataset.d];
+      if (j == null) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      if (open['team.members'] === i) open['team.members'] = j;
+      normaliseTeam(); touched(); render();
+      return;
+    }
+    if (a === 'delete') {
+      if (!confirm(`Delete “${itemName(list, i)}”? You can still discard this before publishing.`)) return;
+      getPath(list).splice(i, 1);
+      delete open[list];
+      if (list === 'team.members') normaliseTeam();
+      touched(); render();
+      return;
+    }
+    if (a === 'photo-add') {
+      const p = data.projects.projects[i];
+      pickPhoto({ multiple: true, name: p.title || 'project', done: (path) => { (p.images ||= []).push(path); } });
+      return;
+    }
+    if (a === 'photo-move') {
+      const imgs = data.projects.projects[i].images, k = +b.dataset.k, j = k + +b.dataset.d;
+      [imgs[k], imgs[j]] = [imgs[j], imgs[k]];
+      touched(); render();
+      return;
+    }
+    if (a === 'photo-del') {
+      if (!confirm('Remove this photo from the project?')) return;
+      data.projects.projects[i].images.splice(+b.dataset.k, 1);
+      touched(); render();
+      return;
+    }
+    if (a === 'set-photo') {
+      const path = b.dataset.path;
+      pickPhoto({ name: b.dataset.name, done: (p) => setPath(path, p) });
+      return;
+    }
+    if (a === 'clear-photo') {
+      setPath(b.dataset.path, '');
+      touched(); render();
+      return;
+    }
+    if (a === 'refresh-enq') { enquiries = null; render(); loadEnquiries(); return; }
+    if (a === 'enq-filter') { enqFilter = b.dataset.f; render(); return; }
+    if (a === 'enq-done') {
+      const s = doneSet();
+      s.has(b.dataset.id) ? s.delete(b.dataset.id) : s.add(b.dataset.id);
+      localStorage.setItem(DONE_KEY, JSON.stringify([...s]));
+      const n = enquiries.filter(x => !s.has(x.id)).length;
+      $('#enq-count').textContent = n; $('#enq-count').hidden = !n;
+      render();
+      return;
+    }
+    if (a === 'enq-delete') {
+      if (!confirm('Delete this enquiry permanently? Only do this for spam. It cannot be undone.')) return;
+      api(`/enquiries?id=${encodeURIComponent(b.dataset.id)}`, { method: 'DELETE' })
+        .then(() => { enquiries = enquiries.filter(x => x.id !== b.dataset.id); render(); toast('Enquiry deleted.'); })
+        .catch(err => toast(err.message, true));
+    }
+  });
+
+  // Ctrl/Cmd+S publishes
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && !$('#app').hidden) { e.preventDefault(); publish(); }
+  });
+
+  boot();
 }

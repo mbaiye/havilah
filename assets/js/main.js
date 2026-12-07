@@ -1,243 +1,172 @@
 /**
  * Havilah Image Developments Ltd
- * Core Interactive Scripts & Global Data Sync
+ * Shared site scripts: navigation, CMS data binding, gallery lightbox, lead capture.
  */
+
+// Escape CMS text before it joins an HTML string.
+window.esc = (v) => String(v ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initGlobalData();
-  initScrollAnimations();
-  initCounterAnimations();
-  initLightboxModal();
+  initLightbox();
   initFormTracking();
 });
 
-// ── NAVBAR & MOBILE MENU ──
+// ── Navigation ──
 function initNavbar() {
-  const navbar = document.querySelector('.navbar');
-  const hamburger = document.querySelector('.hamburger');
-  const navMenu = document.querySelector('.nav-menu');
-
-  // Scroll effect
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 30) {
-      navbar?.classList.add('scrolled');
-    } else {
-      navbar?.classList.remove('scrolled');
-    }
-  }, { passive: true });
-
-  // Mobile menu toggle
-  if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      navMenu.classList.toggle('open');
-      document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
-    });
-
-    // Close on navigation link click
-    navMenu.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        navMenu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-    });
+  const btn = document.querySelector('.hamburger');
+  const menu = document.querySelector('.nav-menu');
+  if (btn && menu) {
+    const set = (open) => {
+      btn.classList.toggle('open', open);
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    window.matchMedia('(min-width: 941px)').addEventListener('change', e => { if (e.matches) set(false); });
   }
 
-  // Highlight active page
-  const currentPage = location.pathname.split('/').pop() || 'index.html';
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-      link.classList.add('active');
-    }
+    const href = (link.getAttribute('href') || '').replace(/\.html$/, '');
+    if (href === page) { link.classList.add('active'); link.setAttribute('aria-current', 'page'); }
   });
 }
 
-// ── GLOBAL DATA BINDING (Company Info, Bank Details, RC) ──
+// ── Company details from the CMS (phone, email, address, RC, bank) ──
 async function initGlobalData() {
   if (!window.HavilahDataStore) return;
-
   try {
-    const company = await window.HavilahDataStore.getCollection('company');
-    if (!company) return;
-
-    // Phone numbers
-    if (company.phone) {
+    const c = await window.HavilahDataStore.getCollection('company');
+    if (!c) return;
+    const intl = (p) => String(p).replace(/\s+/g, '').replace(/^0/, '+234');
+    if (c.phone) {
       document.querySelectorAll('[data-bind-phone]').forEach(el => {
-        if (el.tagName === 'A') el.href = `tel:${company.phone}`;
-        el.textContent = company.phone;
+        if (el.tagName === 'A') el.href = `tel:${intl(c.phone)}`;
+        el.textContent = c.phone;
       });
-      // Fallback selector
-      document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-        link.href = `tel:${company.phone}`;
-        if (/\d/.test(link.textContent)) link.textContent = company.phone;
+      document.querySelectorAll('[data-bind-whatsapp]').forEach(el => {
+        el.href = `https://wa.me/${intl(c.phone).replace('+', '')}?text=${encodeURIComponent('Hello Havilah Image Developments, I would like to enquire about your services.')}`;
       });
     }
-
-    // Email
-    if (company.email) {
+    if (c.email) {
       document.querySelectorAll('[data-bind-email]').forEach(el => {
-        if (el.tagName === 'A') el.href = `mailto:${company.email}`;
-        el.textContent = company.email;
-      });
-      document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-        link.href = `mailto:${company.email}`;
-        if (link.textContent.includes('@')) link.textContent = company.email;
+        if (el.tagName === 'A') el.href = `mailto:${c.email}`;
+        el.textContent = c.email;
       });
     }
-
-    // Address
-    if (company.address) {
-      const formattedAddress = company.address.split('\n').join('<br>');
+    if (c.address) {
       document.querySelectorAll('[data-bind-address]').forEach(el => {
-        el.innerHTML = formattedAddress;
+        el.innerHTML = c.address.split('\n').map(window.esc).join('<br>');
       });
     }
-
-    // RC Number
-    if (company.rc) {
-      document.querySelectorAll('[data-bind-rc]').forEach(el => {
-        el.textContent = company.rc;
-      });
-    }
-
-    // Bank Accounts
-    if (company.fcmb) {
-      document.querySelectorAll('[data-bind-fcmb]').forEach(el => {
-        el.textContent = company.fcmb;
-      });
-    }
-    if (company.gtb) {
-      document.querySelectorAll('[data-bind-gtb]').forEach(el => {
-        el.textContent = company.gtb;
-      });
-    }
+    const simple = { rc: '[data-bind-rc]', fcmb: '[data-bind-fcmb]', gtb: '[data-bind-gtb]' };
+    Object.entries(simple).forEach(([k, sel]) => {
+      if (c[k]) document.querySelectorAll(sel).forEach(el => { el.textContent = c[k]; });
+    });
   } catch (err) {
-    console.warn('Error applying global data binding:', err);
+    console.warn('Company data binding failed:', err);
   }
 }
 
-// ── SCROLL REVEAL OBSERVER ──
-function initScrollAnimations() {
-  const revealElements = document.querySelectorAll('[data-reveal]');
-  if (!revealElements.length) return;
+// ── Lightbox: openLightbox(src, caption, sub, gallery?) ──
+function initLightbox() {
+  const modal = document.createElement('div');
+  modal.id = 'global-lightbox-modal';
+  modal.className = 'modal-backdrop';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Image viewer');
+  modal.innerHTML = `
+    <div class="lightbox-box">
+      <button class="modal-close-btn" type="button" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous image">&#8592;</button>
+      <button class="lb-nav lb-next" type="button" aria-label="Next image">&#8594;</button>
+      <div class="lightbox-cap"><b id="lightbox-caption"></b><span id="lightbox-sub"></span></div>
+    </div>`;
+  document.body.appendChild(modal);
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+  const img = modal.querySelector('#lightbox-img');
+  const cap = modal.querySelector('#lightbox-caption');
+  const sub = modal.querySelector('#lightbox-sub');
+  const prev = modal.querySelector('.lb-prev');
+  const next = modal.querySelector('.lb-next');
+  let gallery = [], idx = 0, title = '', subtitle = '', opener = null;
 
-  revealElements.forEach(el => observer.observe(el));
-}
+  const show = () => {
+    img.src = gallery[idx];
+    img.alt = title;
+    cap.textContent = title;
+    sub.textContent = gallery.length > 1 ? `${subtitle ? subtitle + ', ' : ''}photo ${idx + 1} of ${gallery.length}` : subtitle;
+    prev.hidden = next.hidden = gallery.length < 2;
+  };
+  const close = () => { modal.classList.remove('active'); opener?.focus?.(); };
+  const step = (d) => { idx = (idx + d + gallery.length) % gallery.length; show(); };
 
-// ── ANIMATED COUNTERS ──
-function initCounterAnimations() {
-  const countElements = document.querySelectorAll('[data-count]');
-  if (!countElements.length) return;
+  modal.querySelector('.modal-close-btn').addEventListener('click', close);
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
 
-  const countObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.count, 10);
-        const suffix = el.dataset.suffix || '';
-        const prefix = el.dataset.prefix || '';
-        const duration = 1600;
-        const step = target / (duration / 16);
-        let current = 0;
-
-        const timer = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            el.textContent = `${prefix}${target}${suffix}`;
-            clearInterval(timer);
-          } else {
-            el.textContent = `${prefix}${Math.floor(current)}${suffix}`;
-          }
-        }, 16);
-
-        countObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.4 });
-
-  countElements.forEach(el => countObserver.observe(el));
-}
-
-// ── GLOBAL IMAGE LIGHTBOX MODAL ──
-function initLightboxModal() {
-  // Create lightbox container if not exists
-  let modal = document.getElementById('global-lightbox-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'global-lightbox-modal';
-    modal.className = 'modal-backdrop';
-    modal.innerHTML = `
-      <div class="modal-content-box" style="padding: 1.5rem; text-align: center; max-width: 850px;">
-        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
-        <img id="lightbox-img" src="" alt="Enlarged preview" style="max-height: 75vh; width: auto; max-width: 100%; border-radius: 8px; margin: 0 auto; object-fit: contain;" />
-        <h4 id="lightbox-caption" style="margin-top: 1rem; color: #fff; font-size: 1.1rem; font-weight: 600;"></h4>
-        <p id="lightbox-sub" style="color: #94A3B8; font-size: 0.85rem; margin-top: 0.25rem;"></p>
-      </div>
-    `;
-    document.body.appendChild(modal);
-
-    const closeBtn = modal.querySelector('.modal-close-btn');
-    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('active');
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) modal.classList.remove('active');
-    });
-  }
-
-  window.openLightbox = (src, caption = '', sub = '') => {
-    const imgEl = document.getElementById('lightbox-img');
-    const capEl = document.getElementById('lightbox-caption');
-    const subEl = document.getElementById('lightbox-sub');
-    if (imgEl) imgEl.src = src;
-    if (capEl) capEl.textContent = caption;
-    if (subEl) subEl.textContent = sub;
+  window.openLightbox = (src, caption = '', subText = '', list) => {
+    gallery = Array.isArray(list) && list.length ? list : [src];
+    idx = Math.max(0, gallery.indexOf(src));
+    title = caption; subtitle = subText; opener = document.activeElement;
+    show();
     modal.classList.add('active');
+    modal.querySelector('.modal-close-btn').focus();
   };
 }
 
-// ── FORM SUBMISSION TRACKING (Saves to Admin Leads Inbox & Supports Netlify Forms) ──
+// ── Form success message (Netlify Forms stores the enquiry; the admin reads it from there) ──
 function initFormTracking() {
-  const forms = document.querySelectorAll('form[data-track-lead]');
-  forms.forEach(form => {
-    form.addEventListener('submit', (e) => {
-      if (!window.HavilahDataStore) return;
-
-      const formData = new FormData(form);
-      const leadData = {
-        formName: form.getAttribute('name') || 'General Contact Form',
-        name: formData.get('name') || formData.get('fullname') || 'Anonymous Client',
-        email: formData.get('email') || '',
-        phone: formData.get('phone') || '',
-        service: formData.get('service') || formData.get('space_interest') || 'General Inquiry',
-        budget: formData.get('budget') || '',
-        message: formData.get('message') || formData.get('description') || ''
-      };
-
-      window.HavilahDataStore.saveInquiry(leadData);
-    });
-  });
-
-  // Check URL param for success alert
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('success') === '1' || urlParams.get('submitted') === 'true') {
-    const successMsg = document.getElementById('form-success');
-    if (successMsg) {
-      successMsg.style.display = 'block';
-      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+  const q = new URLSearchParams(location.search);
+  if (q.get('success') === '1' || q.get('submitted') === 'true') {
+    const el = document.getElementById('form-success');
+    if (el) { el.style.display = 'block'; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
 }
+
+// ── Project cards (home + projects page) ──
+window.HavilahProjects = (() => {
+  let list = [];
+  const imgs = (p) => (p.images || []).filter(Boolean);
+  const card = (p, i, { thumbs = false } = {}) => {
+    const g = imgs(p), main = g[0] || 'assets/images/project-banner.jpeg';
+    const done = p.status === 'completed';
+    const cats = (p.category || []).map(c => c[0].toUpperCase() + c.slice(1)).join(', ');
+    return `
+      <article class="proj" data-tags="${esc([p.status, ...(p.category || [])].join(' ').toLowerCase())}">
+        <button type="button" class="proj-media" data-p="${i}" data-g="0" aria-label="View photos of ${esc(p.title)}">
+          <img src="${esc(main)}" alt="${esc(p.title)}" loading="lazy" />
+          ${g.length > 1 ? `<span class="proj-count">${g.length} photos</span>` : ''}
+        </button>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="status${done ? '' : ' ongoing'}">${done ? 'Completed' : 'Ongoing or proposed'}</span><span>${esc(cats)}</span></div>
+          <h3>${esc(p.title)}</h3>
+          <div class="proj-meta"><span>${esc(p.location || 'Nigeria')}</span><span>${esc(p.year || '')}</span></div>
+          <p>${esc(p.description || '')}</p>
+          ${thumbs && g.length > 1 ? `<div class="proj-thumbs">${g.slice(1, 5).map((src, k) => `<button type="button" data-p="${i}" data-g="${k + 1}" aria-label="${esc(p.title)}, photo ${k + 2}"><img src="${esc(src)}" alt="" loading="lazy" /></button>`).join('')}</div>` : ''}
+        </div>
+      </article>`;
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-p][data-g]');
+    if (!b || !list.length) return;
+    const p = list[+b.dataset.p]; if (!p) return;
+    const g = imgs(p);
+    window.openLightbox(g[+b.dataset.g] || g[0], p.title, p.location || '', g);
+  });
+  return { set: (l) => { list = l || []; }, card };
+})();
